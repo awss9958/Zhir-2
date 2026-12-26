@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" data-theme="indigo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090B10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ژیر PRO">
+  <title>ژیر PRO — یاریدەدەرێ خواندنێ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366F1'/%3E%3Cpath d='M32 14L12 24l20 10 20-10-20-10zm-14 16v11c0 4 6 8 14 8s14-4 14-8V30l-14 7-14-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* DESIGN TOKENS — OBSIDIAN & INDIGO (ANDROID-SAFE, NO BLUR/3D) */
+    :root {
+      --bg-canvas: #090B10;
+      --bg-sidebar: #0D1017;
+      --bg-topbar: #0D1017;
+      --bg-card: #121620;
+      --bg-elevated: #171C28;
+      --bg-hover: #1D2434;
+      --bg-input: #0E121B;
+      --border-subtle: #1E2534;
+      --border-strong: #2C364C;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --accent: #6366F1;
+      --accent-hover: #4F46E5;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(99, 102, 241, 0.42);
+
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --sidebar-w: 252px;
+      --topbar-h: 62px;
+      --bottomnav-h: 64px;
+      --font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    html[data-theme="emerald"] {
+      --accent: #10B981; --accent-hover: #059669;
+      --accent-soft: rgba(16,185,129,0.14); --accent-border: rgba(16,185,129,0.42);
+    }
+    html[data-theme="rose"] {
+      --accent: #F43F5E; --accent-hover: #E11D48;
+      --accent-soft: rgba(244,63,94,0.14); --accent-border: rgba(244,63,94,0.42);
+    }
+    html[data-theme="amber"] {
+      --accent: #F59E0B; --accent-hover: #D97706;
+      --accent-soft: rgba(245,158,11,0.14); --accent-border: rgba(245,158,11,0.42);
+    }
+    html[data-theme="cyan"] {
+      --accent: #06B6D4; --accent-hover: #0891B2;
+      --accent-soft: rgba(6,182,212,0.14); --accent-border: rgba(6,182,212,0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea {
+      font-family: var(--font);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* COMMON CONTROLS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--radius-md); font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary); }
+    .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success-soft); color: var(--success); border-color: rgba(16,185,129,0.3); }
+    .btn-success:hover { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 13px 20px; font-size: 15px; }
+    .btn-block { width: 100%; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: var(--radius-md);
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-strong); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .input, .select, .textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 11px 13px; color: var(--text-primary);
+      outline: none; transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+    .textarea { resize: vertical; min-height: 90px; line-height: 1.7; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap .input { padding-left: 42px; }
+    .input-eye {
+      position: absolute; left: 8px; width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); border-radius: 6px;
+    }
+    .input-eye:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 18px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: rgba(16,185,129,0.35); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: rgba(245,158,11,0.35); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239,68,68,0.35); }
+    .badge-muted { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-subtle); }
+
+    .pro-pill {
+      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .muted { color: var(--text-secondary); font-size: 13px; }
+    .text-sm { font-size: 12.5px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+
+    /* AUTH GATE */
+    #auth-screen {
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px 36px; background: var(--bg-canvas);
+      overflow-y: auto;
+    }
+    .auth-shell {
+      width: 100%; max-width: 960px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1.18fr;
+    }
+    .auth-brand {
+      background: var(--bg-sidebar); border-left: 1px solid var(--border-subtle);
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .brand-logo { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 13px; background: var(--accent);
+      display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;
+    }
+    .auth-mascot-box { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .speech-bubble {
+      background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 12px 16px; font-size: 13.5px; font-weight: 500;
+      color: var(--text-primary); max-width: 320px;
+    }
+    .auth-features { display: flex; flex-direction: column; gap: 10px; }
+    .auth-feat {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 11px 14px; font-size: 13px; font-weight: 600;
+    }
+    .auth-feat-icon {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft);
+      color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .auth-form-pane { padding: 26px 26px 28px; }
+    .seg-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      padding: 4px; border-radius: var(--radius-md); margin-bottom: 18px;
+    }
+    .seg-tab {
+      padding: 10px 12px; border-radius: 9px; font-weight: 700; font-size: 13.5px;
+      color: var(--text-secondary); text-align: center; transition: background 0.15s, color 0.15s;
+    }
+    .seg-tab.active { background: var(--accent); color: #fff; }
+    .level-btn {
+      flex: 1; padding: 11px 12px; border-radius: var(--radius-md);
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-weight: 600; display: flex;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    .level-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text-primary); }
+    .pw-meter { display: flex; gap: 5px; margin-top: 6px; align-items: center; }
+    .pw-bar { flex: 1; height: 4px; border-radius: 99px; background: var(--border-subtle); }
+    .pw-label { font-size: 11.5px; font-weight: 600; min-width: 48px; text-align: left; }
+    .avatar-picker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .avatar-preview {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--accent);
+      color: #fff; font-weight: 800; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .color-dot {
+      width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent;
+      outline: 2px solid transparent; outline-offset: 2px;
+    }
+    .color-dot.active { outline-color: #fff; border-color: var(--bg-card); }
+    .auth-error {
+      background: var(--danger-soft); border: 1px solid rgba(239,68,68,0.4);
+      color: #FCA5A5; border-radius: var(--radius-md); padding: 10px 13px;
+      font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    /* APP SHELL */
+    #app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: var(--sidebar-w);
+      background: var(--bg-sidebar); border-left: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .sidebar-head {
+      height: var(--topbar-h); padding: 0 16px; display: flex;
+      align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 11px;
+      padding: 11px 13px; border-radius: var(--radius-md); font-weight: 600;
+      color: var(--text-secondary); text-align: right; font-size: 13.5px;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .nav-item .nav-count {
+      margin-right: auto; font-size: 11px; padding: 1px 7px; border-radius: 99px;
+      background: var(--bg-elevated); color: var(--text-secondary);
+    }
+    .nav-item.active .nav-count { background: var(--accent); color: #fff; }
+    .sidebar-foot {
+      padding: 12px; border-top: 1px solid var(--border-subtle);
+    }
+    .user-chip {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border-subtle); text-align: right;
+    }
+    .user-chip:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .user-avatar-sm {
+      width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px;
+    }
+    .user-chip-info { min-width: 0; flex: 1; }
+    .user-chip-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-chip-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 35;
+    }
+
+    .main-wrap {
+      flex: 1; margin-right: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0;
+    }
+    .topbar {
+      position: sticky; top: 0; height: var(--topbar-h); z-index: 25;
+      background: var(--bg-topbar); border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-left { display: flex; align-items: center; gap: 8px; }
+    .menu-btn { display: none; }
+    .xp-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 99px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); font-weight: 700; font-size: 12.5px;
+    }
+    .mini-timer-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 99px; background: var(--warning-soft); border: 1px solid rgba(245,158,11,0.4);
+      color: var(--warning); font-weight: 700; font-size: 12.5px; font-variant-numeric: tabular-nums;
+    }
+    .content { flex: 1; padding: 20px; max-width: 1240px; width: 100%; margin: 0 auto; padding-bottom: 92px; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* BOTTOM NAV (MOBILE) */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottomnav-h);
+      background: var(--bg-sidebar); border-top: 1px solid var(--border-subtle);
+      z-index: 30; padding: 4px 6px env(safe-area-inset-bottom);
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--text-muted); font-size: 10.5px; font-weight: 600; border-radius: 10px;
+    }
+    .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
+
+    /* BENTO DASHBOARD */
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px;
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .welcome-card {
+      background: var(--bg-card); border: 1px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .welcome-xp-bar { width: 100%; max-width: 340px; height: 8px; border-radius: 99px; background: var(--bg-elevated); overflow: hidden; margin-top: 8px; }
+    .welcome-xp-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s; }
+    .ring-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; background: var(--bg-elevated); border-radius: var(--radius-md); }
+    .ring-wrap { position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
+    .ring-val { position: absolute; font-size: 13px; font-weight: 800; }
+    .heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+    .hm-col { display: flex; flex-direction: column; gap: 4px; }
+    .hm-cell { width: 100%; aspect-ratio: 1; border-radius: 3px; background: var(--bg-elevated); }
+    .hm-1 { background: rgba(99,102,241,0.28); }
+    .hm-2 { background: rgba(99,102,241,0.52); }
+    .hm-3 { background: rgba(99,102,241,0.78); }
+    .hm-4 { background: var(--accent); }
+    .sound-btn {
+      flex: 1; min-width: 90px; padding: 12px 10px; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    }
+    .sound-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* MY BOOK */
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .stat-lbl { font-size: 12px; color: var(--text-secondary); }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+    .book-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 0.15s;
+    }
+    .book-card:hover { border-color: var(--accent-border); }
+    .book-cover {
+      height: 150px; padding: 14px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative; color: #fff;
+      border-right: 8px solid rgba(0,0,0,0.28); background-size: cover; background-position: center;
+      cursor: pointer;
+    }
+    .book-cover-title { font-weight: 800; font-size: 14px; line-height: 1.4; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .book-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .book-meta { font-size: 11.5px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 6px; }
+    .books-list { display: flex; flex-direction: column; gap: 10px; }
+    .book-list-row {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 12px; display: flex; align-items: center; gap: 12px;
+    }
+    .book-mini-cover {
+      width: 48px; height: 62px; border-radius: 7px; flex-shrink: 0;
+      border-right: 5px solid rgba(0,0,0,0.28); display: flex; align-items: center;
+      justify-content: center; color: #fff; font-weight: 800; font-size: 16px;
+    }
+    .continue-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+    .continue-item {
+      min-width: 220px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .continue-item:hover { border-color: var(--accent); }
+
+    /* READER */
+    #reader-overlay {
+      position: fixed; inset: 0; background: var(--bg-canvas); z-index: 90;
+      display: flex; flex-direction: column;
+    }
+    .reader-bar {
+      height: 58px; padding: 0 14px; background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .reader-body { flex: 1; overflow-y: auto; padding: 20px; max-width: 820px; width: 100%; margin: 0 auto; }
+    .reader-text { white-space: pre-wrap; line-height: 2; color: var(--text-primary); }
+    .reader-frame { width: 100%; height: 76vh; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: #fff; }
+    .reader-foot {
+      padding: 10px 14px; background: var(--bg-sidebar); border-top: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* POMODORO */
+    .timer-box { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 16px; }
+    .timer-ring-wrap { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; }
+    .timer-digits { position: absolute; font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+    .timer-mode-lbl { position: absolute; bottom: 52px; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+
+    /* TASKS */
+    .task-row {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); margin-bottom: 8px;
+    }
+    .task-row.done { opacity: 0.62; }
+    .task-row.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+    .task-check {
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff;
+    }
+    .task-check.checked { background: var(--success); border-color: var(--success); }
+
+    /* FLASHCARDS (2D SAFE, NO PRESERVE-3D) */
+    .fc-stage {
+      min-height: 220px; background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-radius: var(--radius-xl); padding: 28px 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; gap: 12px;
+    }
+    .fc-face-tag { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .fc-text { font-size: 20px; font-weight: 700; line-height: 1.6; }
+    .fc-rate-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .mcq-opt {
+      width: 100%; text-align: right; padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      font-weight: 600; margin-bottom: 8px;
+    }
+    .mcq-opt:hover { border-color: var(--accent); }
+    .mcq-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .mcq-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* CHAT (AI TEACHER & ZHIRO) */
+    .chat-box { display: flex; flex-direction: column; height: 520px; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+    .msg-user { align-self: flex-start; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-ai { align-self: flex-end; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-bottom-left-radius: 4px; }
+    .msg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .chat-input-row { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-subtle); align-items: flex-end; }
+
+    /* GRADES CHART */
+    .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding: 14px 8px 4px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 38px; border-radius: 7px 7px 2px 2px; background: var(--accent); min-height: 6px; }
+    .bar-lbl { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 64px; }
+    .bar-val { font-size: 11.5px; font-weight: 700; }
+
+    /* ZHIRO 2.0 FLOATING */
+    .zhiro-fab {
+      position: fixed; bottom: 20px; left: 20px; z-index: 45;
+      width: 62px; height: 62px; border-radius: 50%;
+      background: var(--bg-card); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .zhiro-tip {
+      position: fixed; bottom: 90px; left: 20px; z-index: 44;
+      background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-radius: 12px; padding: 8px 12px; font-size: 12px; max-width: 230px;
+      color: var(--text-primary);
+    }
+    .zhiro-drawer {
+      position: fixed; bottom: 20px; left: 20px; z-index: 60;
+      width: 370px; max-width: calc(100vw - 24px); height: 560px; max-height: calc(100dvh - 40px);
+      background: var(--bg-card); border: 1px solid var(--accent-border);
+      border-radius: var(--radius-xl); display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+    }
+    .zhiro-head {
+      padding: 12px 14px; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .zhiro-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px;
+      background: var(--bg-sidebar); border-bottom: 1px solid var(--border-subtle);
+    }
+    .z-tab { padding: 6px 4px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); border-radius: 7px; }
+    .z-tab.active { background: var(--accent-soft); color: var(--accent); }
+    .zhiro-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 80;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      width: 100%; max-width: 500px; max-height: 90dvh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl); padding: 20px;
+    }
+
+    /* TOAST */
+    #toast-wrap {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 120; display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: 92vw;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      color: var(--text-primary); padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    /* CALC */
+    .calc-screen {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px; text-align: left;
+      font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums;
+      overflow-x: auto; min-height: 60px; margin-bottom: 10px;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .calc-key {
+      padding: 13px 6px; border-radius: var(--radius-md); font-weight: 700; font-size: 16px;
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    }
+    .calc-key:hover { background: var(--bg-hover); }
+    .calc-key.op { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .calc-key.eq { background: var(--accent); color: #fff; }
+
+    /* PROGRESS BAR */
+    .pbar { width: 100%; height: 7px; border-radius: 99px; background: var(--bg-elevated); overflow: hidden; }
+    .pbar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-right: 0; }
+      .menu-btn { display: inline-flex; }
+      .bottom-nav { display: grid; }
+      .content { padding: 14px 12px 96px; }
+      .topbar { padding: 0 12px; }
+      .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zhiro-fab { bottom: 76px; left: 14px; width: 54px; height: 54px; }
+      .zhiro-tip { bottom: 138px; left: 14px; }
+      .zhiro-drawer { bottom: 72px; left: 12px; right: 12px; width: auto; height: 72dvh; }
+    }
+    @media (max-width: 820px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-brand { border-left: none; border-bottom: 1px solid var(--border-subtle); padding: 20px 18px; }
+      .auth-features { display: none; }
+      .auth-form-pane { padding: 20px 16px 24px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .fc-rate-grid { grid-template-columns: repeat(2, 1fr); }
+      .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <!-- ===================== AUTH GATE ===================== -->
+  <section id="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <div class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;">
+              <span>ژیر</span><span class="pro-pill">PRO</span>
+            </div>
+            <div class="muted text-sm">یاریدەدەرێ تە یێ زیرەک بۆ قوتابخانە و زانکۆیێ</div>
+          </div>
+        </div>
+
+        <div class="auth-mascot-box">
+          <div id="auth-zhiro-slot">
+            <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="60" y1="14" x2="60" y2="28" stroke="#6366F1" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="60" cy="12" r="6" fill="#38BDF8"/>
+              <rect x="24" y="28" width="72" height="58" rx="22" fill="#171C28" stroke="#6366F1" stroke-width="4"/>
+              <rect x="14" y="47" width="10" height="20" rx="5" fill="#6366F1"/>
+              <rect x="96" y="47" width="10" height="20" rx="5" fill="#6366F1"/>
+              <rect x="35" y="40" width="50" height="32" rx="12" fill="#090B10"/>
+              <circle cx="49" cy="54" r="5.5" fill="#38BDF8"/>
+              <circle cx="71" cy="54" r="5.5" fill="#38BDF8"/>
+              <path d="M51 64 Q60 70 69 64" stroke="#10B981" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <rect x="42" y="90" width="36" height="16" rx="8" fill="#1E2534" stroke="#2C364C" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="speech-bubble" id="auth-speech">سلاڤ! هەژمارا خۆ دروست بکە و دا پێکڤە دەست ب خواندنێ بکەین!</div>
+        </div>
+
+        <div class="auth-features">
+          <div class="auth-feat">
+            <div class="auth-feat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div>
+            <span>ماموستایێ زیرەک ب AI و ژیرۆ 2.0</span>
+          </div>
+          <div class="auth-feat">
+            <div class="auth-feat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <span>پەرتووکخانەیا My book و نمرە</span>
+          </div>
+          <div class="auth-feat">
+            <div class="auth-feat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span>فلاشکارت (SM-2) و تایمەرێ تەرکیزی</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <div class="seg-tabs">
+          <button type="button" class="seg-tab active" id="tab-signup" onclick="Zhir.switchAuthTab('signup')">دروستکرنا هەژمارێ</button>
+          <button type="button" class="seg-tab" id="tab-login" onclick="Zhir.switchAuthTab('login')">چووناژوور</button>
+        </div>
+
+        <div id="auth-error" class="auth-error hidden"></div>
+
+        <!-- SIGNUP FORM -->
+        <form id="form-signup" onsubmit="Zhir.handleSignup(event)" novalidate>
+          <div class="field">
+            <label for="su-name">ناڤێ تەمام</label>
+            <input class="input" id="su-name" type="text" placeholder="ناڤێ تە یێ تەمام بنڤیسە" oninput="Zhir.updateAvatarPreview()">
+          </div>
+          <div class="field">
+            <label for="su-email">ئیمەیل</label>
+            <input class="input" id="su-email" type="email" dir="ltr" placeholder="student@example.com">
+          </div>
+          <div class="grid-2 mb-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-pass">پەیڤا نهێنی</label>
+              <div class="input-wrap">
+                <input class="input" id="su-pass" type="password" dir="ltr" placeholder="ل کێمێ ٦ پیت" oninput="Zhir.checkPwStrength()">
+                <button type="button" class="input-eye" onclick="Zhir.togglePw('su-pass')" aria-label="نیشاندان">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-meter">
+                <div class="pw-bar" id="pw-b1"></div>
+                <div class="pw-bar" id="pw-b2"></div>
+                <div class="pw-bar" id="pw-b3"></div>
+                <span class="pw-label muted" id="pw-lbl"></span>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-pass2">دووبارەکرنا پەیڤا نهێنی</label>
+              <div class="input-wrap">
+                <input class="input" id="su-pass2" type="password" dir="ltr" placeholder="دووبارە بنڤیسە">
+                <button type="button" class="input-eye" onclick="Zhir.togglePw('su-pass2')" aria-label="نیشاندان">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ئاستێ خواندنێ</label>
+            <div class="row">
+              <button type="button" class="level-btn active" id="lvl-uni" onclick="Zhir.setSignupLevel('uni')">🎓 زانکۆ</button>
+              <button type="button" class="level-btn" id="lvl-school" onclick="Zhir.setSignupLevel('school')">🏫 قوتابخانە</button>
+            </div>
+          </div>
+
+          <div id="su-uni-fields" class="grid-2 mb-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-dept">پشک / کۆلیژ</label>
+              <input class="input" id="su-dept" type="text" placeholder="بۆ نموونە: ئەندازیاریا کۆمپیوتەری">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-stage">قۆناغ</label>
+              <select class="select" id="su-stage">
+                <option value="قۆناغا ١">قۆناغا ١</option>
+                <option value="قۆناغا ٢">قۆناغا ٢</option>
+                <option value="قۆناغا ٣">قۆناغا ٣</option>
+                <option value="قۆناغا ٤">قۆناغا ٤</option>
+                <option value="قۆناغا ٥">قۆناغا ٥</option>
+                <option value="قۆناغا ٦">قۆناغا ٦</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="su-school-fields" class="grid-2 mb-3 hidden">
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-school">ناڤێ قوتابخانەیێ</label>
+              <input class="input" id="su-school" type="text" placeholder="بۆ نموونە: ئامادەیا دهۆک">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="su-grade">پۆل</label>
+              <select class="select" id="su-grade">
+                <option value="پۆلا ٧">پۆلا ٧</option>
+                <option value="پۆلا ٨">پۆلا ٨</option>
+                <option value="پۆلا ٩">پۆلا ٩</option>
+                <option value="پۆلا ١٠">پۆلا ١٠</option>
+                <option value="پۆلا ١١">پۆلا ١١</option>
+                <option value="پۆلا ١٢" selected>پۆلا ١٢</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ڕەنگێ ئاڤاتاری</label>
+            <div class="avatar-picker">
+              <div class="avatar-preview" id="su-avatar-prev" style="background:#6366F1;">ق</div>
+              <button type="button" class="color-dot active" data-color="#6366F1" style="background:#6366F1;" onclick="Zhir.pickAvatarColor('#6366F1', this)"></button>
+              <button type="button" class="color-dot" data-color="#10B981" style="background:#10B981;" onclick="Zhir.pickAvatarColor('#10B981', this)"></button>
+              <button type="button" class="color-dot" data-color="#F43F5E" style="background:#F43F5E;" onclick="Zhir.pickAvatarColor('#F43F5E', this)"></button>
+              <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B;" onclick="Zhir.pickAvatarColor('#F59E0B', this)"></button>
+              <button type="button" class="color-dot" data-color="#06B6D4" style="background:#06B6D4;" onclick="Zhir.pickAvatarColor('#06B6D4', this)"></button>
+              <button type="button" class="color-dot" data-color="#8B5CF6" style="background:#8B5CF6;" onclick="Zhir.pickAvatarColor('#8B5CF6', this)"></button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block mt-3">دروستکرنا هەژمارێ و دەستپێکرن</button>
+          <div class="text-sm muted mt-3" style="text-align:center;">
+            هەژمارا تە هەیە؟ <button type="button" style="color:var(--accent);font-weight:700;" onclick="Zhir.switchAuthTab('login')">چووناژوور</button>
+          </div>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="hidden" onsubmit="Zhir.handleLogin(event)" novalidate>
+          <div class="field">
+            <label for="li-email">ئیمەیل</label>
+            <input class="input" id="li-email" type="email" dir="ltr" placeholder="student@example.com">
+          </div>
+          <div class="field">
+            <label for="li-pass">پەیڤا نهێنی</label>
+            <div class="input-wrap">
+              <input class="input" id="li-pass" type="password" dir="ltr" placeholder="پەیڤا نهێنی بنڤیسە">
+              <button type="button" class="input-eye" onclick="Zhir.togglePw('li-pass')" aria-label="نیشاندان">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="between mb-4">
+            <label class="check-row"><input type="checkbox" id="li-remember" checked> من ل بیر بینە</label>
+            <button type="button" class="text-sm" style="color:var(--accent);font-weight:600;" onclick="Zhir.openModal('modal-forgot')">پەیڤا نهێنی ژ بیر کرییە؟</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">چووناژوور بۆ ژیر PRO</button>
+          <div class="text-sm muted mt-3" style="text-align:center;">
+            هەژمارا تە نینە؟ <button type="button" style="color:var(--accent);font-weight:700;" onclick="Zhir.switchAuthTab('signup')">هەژمارەکێ دروست بکە</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="app-shell" class="hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="Zhir.toggleSidebar(false)"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-logo" style="gap:9px;">
+          <div class="brand-mark" style="width:34px;height:34px;border-radius:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <span style="font-weight:800;font-size:17px;">ژیر</span>
+          <span class="pro-pill">PRO</span>
+        </div>
+        <button type="button" class="icon-btn menu-btn" onclick="Zhir.toggleSidebar(false)" aria-label="گرتن">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-page="dashboard" onclick="Zhir.go('dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>سەرەکی</span>
+        </button>
+        <button type="button" class="nav-item" data-page="mybook" onclick="Zhir.go('mybook')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>My book</span>
+          <span class="nav-count" id="nc-books">0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="timer" onclick="Zhir.go('timer')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>تایمەر</span>
+        </button>
+        <button type="button" class="nav-item" data-page="tasks" onclick="Zhir.go('tasks')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>کارێن من</span>
+          <span class="nav-count" id="nc-tasks">0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="flashcards" onclick="Zhir.go('flashcards')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+          <span>فلاشکارت</span>
+          <span class="nav-count" id="nc-cards">0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="grades" onclick="Zhir.go('grades')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>نمرێن من</span>
+        </button>
+        <button type="button" class="nav-item" data-page="teacher" onclick="Zhir.go('teacher')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>ماموستایێ زیرەک</span>
+        </button>
+        <button type="button" class="nav-item" data-page="tools" onclick="Zhir.go('tools')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          <span>ئامیر و ڕێکخستن</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" class="user-chip" onclick="Zhir.openProfile()">
+          <div class="user-avatar-sm" id="sb-avatar" style="background:#6366F1;">ق</div>
+          <div class="user-chip-info">
+            <div class="user-chip-name" id="sb-name">قوتابی</div>
+            <div class="user-chip-sub" id="sb-sub">پڕۆفایل و هەژمار</div>
+          </div>
+          <span class="muted">⚙</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button type="button" class="icon-btn menu-btn" onclick="Zhir.toggleSidebar(true)" aria-label="مینو">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title" id="topbar-title">سەرەکی</h1>
+        </div>
+        <div class="topbar-left">
+          <button type="button" class="mini-timer-pill hidden" id="mini-timer" onclick="Zhir.go('timer')">
+            ⏱ <span id="mini-timer-txt">25:00</span>
+          </button>
+          <button type="button" class="icon-btn hidden" id="restore-zhiro-btn" onclick="Zhir.setZhiroVisible(true)" title="نیشاندانا ژیرۆی">🤖</button>
+          <div class="xp-pill" id="top-xp">⚡ 50 XP</div>
+          <button type="button" class="user-avatar-sm" id="top-avatar" style="width:36px;height:36px;background:#6366F1;" onclick="Zhir.openProfile()" aria-label="پڕۆفایل">ق</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section class="page-view active" id="page-dashboard">
+          <div class="bento-grid">
+            <div class="card span-8 welcome-card">
+              <div style="flex:1;min-width:220px;">
+                <div class="badge mb-3" id="dash-level-badge">ئاستێ ١ • دەستپێک</div>
+                <h2 style="font-size:21px;font-weight:800;" id="dash-greet">بخێرهاتی!</h2>
+                <p class="muted mt-2" id="dash-quote">هەر ڕۆژێ ٢٥ خولەکێن تەرکیزێ جوداهیەکا مەزن دروست دکەن.</p>
+                <div class="welcome-xp-bar"><div class="welcome-xp-fill" id="dash-xp-fill" style="width:20%;"></div></div>
+                <div class="between text-sm muted mt-2" style="max-width:340px;">
+                  <span id="dash-xp-txt">50 / 200 XP</span>
+                  <span id="dash-streak-txt">🔥 ١ ڕۆژ</span>
+                </div>
+              </div>
+              <div id="dash-zhiro-slot" style="cursor:pointer;" onclick="Zhir.petZhiro()" title="دەست ل ژیرۆی بدە (+2 XP)"></div>
+            </div>
+
+            <div class="card span-4">
+              <div class="card-header"><div class="card-title">پێشکەفتنا ئەڤرۆ</div></div>
+              <div class="ring-grid" id="dash-rings"></div>
+            </div>
+
+            <div class="card span-7">
+              <div class="card-header">
+                <div class="card-title">نەخشەیێ بەردەوامیێ (١٢ حەفتی)</div>
+                <span class="badge badge-muted">چالاکی</span>
+              </div>
+              <div class="heatmap" id="dash-heatmap"></div>
+            </div>
+
+            <div class="card span-5">
+              <div class="card-header">
+                <div class="card-title">تاقیکرنێن بهێت</div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.openModal('modal-exam')">+ زێدەکرن</button>
+              </div>
+              <div id="dash-exams"></div>
+            </div>
+
+            <div class="card span-6">
+              <div class="card-header">
+                <div class="card-title">دەنگێن تەرکیزێ</div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.stopSound()">ڕاوەستاندن</button>
+              </div>
+              <div class="row">
+                <button type="button" class="sound-btn" id="snd-rain" onclick="Zhir.toggleSound('rain')">🌧<span>باران</span></button>
+                <button type="button" class="sound-btn" id="snd-white" onclick="Zhir.toggleSound('white')">🌬<span>دەنگێ سپی</span></button>
+                <button type="button" class="sound-btn" id="snd-cafe" onclick="Zhir.toggleSound('cafe')">☕<span>تەرکیز</span></button>
+              </div>
+            </div>
+
+            <div class="card span-6">
+              <div class="card-header">
+                <div class="card-title">پرسیارا بلەز ژ ماموستای</div>
+              </div>
+              <form class="row" onsubmit="Zhir.quickAsk(event)">
+                <input class="input" id="dash-q-input" style="flex:1;" placeholder="پرسیارا خۆ ل ڤێرێ بنڤیسە...">
+                <button type="submit" class="btn btn-primary">هنارتن</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MY BOOK -->
+        <section class="page-view" id="page-mybook">
+          <div class="between mb-4">
+            <div>
+              <h2 style="font-size:19px;font-weight:800;">پەرتووکخانەیا My book</h2>
+              <p class="muted text-sm">پەرتووک و مەلزەمێن خۆ (PDF، وێنە، دەق) ل سەر ئامیرێ خۆ هەلبگرە.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="Zhir.openAddBook()">+ زێدەکرنا پەرتووکێ</button>
+          </div>
+
+          <div class="grid-4 mb-4" id="book-stats"></div>
+
+          <div class="card mb-4" id="book-continue-card">
+            <div class="card-header"><div class="card-title">بەردەوام بە ل خواندنێ</div></div>
+            <div class="continue-strip" id="book-continue-strip"></div>
+          </div>
+
+          <div class="card mb-4">
+            <div class="row">
+              <input class="input" id="bk-search" style="flex:1;min-width:160px;" placeholder="گەڕیان ل ناڤ یان ماددەی..." oninput="Zhir.renderBooks()">
+              <select class="select" id="bk-filter-type" style="width:auto;" onchange="Zhir.renderBooks()">
+                <option value="all">هەمی جۆر</option>
+                <option value="پەرتووک">پەرتووک</option>
+                <option value="مەلزەمە">مەلزەمە</option>
+                <option value="کورتکرای">کورتکرای</option>
+              </select>
+              <select class="select" id="bk-sort" style="width:auto;" onchange="Zhir.renderBooks()">
+                <option value="recent">نووترین</option>
+                <option value="title">ل دووڤ ناڤی</option>
+                <option value="progress">پێشکەفتن</option>
+              </select>
+              <div class="row" style="gap:4px;">
+                <button type="button" class="icon-btn" id="bk-view-grid" onclick="Zhir.setBookView('grid')" title="ڕەفە">⊞</button>
+                <button type="button" class="icon-btn" id="bk-view-list" onclick="Zhir.setBookView('list')" title="لیست">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="books-container"></div>
+        </section>
+
+        <!-- 3. TIMER -->
+        <section class="page-view" id="page-timer">
+          <div class="grid-2">
+            <div class="card timer-box">
+              <div class="row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="tm-focus" onclick="Zhir.setTimerMode('focus')">خواندن ٢٥</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tm-short" onclick="Zhir.setTimerMode('short')">پشوویا کورت ٥</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tm-long" onclick="Zhir.setTimerMode('long')">پشوویا درێژ ١٥</button>
+              </div>
+              <div class="timer-ring-wrap">
+                <svg width="240" height="240" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="106" fill="none" stroke="#1E2534" stroke-width="12"/>
+                  <circle id="timer-arc" cx="120" cy="120" r="106" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="666" stroke-dashoffset="0" transform="rotate(-90 120 120)"/>
+                </svg>
+                <div class="timer-digits" id="timer-display">25:00</div>
+                <div class="timer-mode-lbl" id="timer-mode-lbl">دەمێ تەرکیزێ</div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-primary btn-lg" id="timer-toggle-btn" onclick="Zhir.toggleTimer()">دەستپێکرن</button>
+                <button type="button" class="btn btn-secondary btn-lg" onclick="Zhir.resetTimer()">سفرکرن</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">ڕێکخستن و ئامارێن تایمەری</div></div>
+              <div class="grid-2 mb-4">
+                <div class="stat-card"><div class="stat-lbl">خولەکێن ئەڤرۆ</div><div class="stat-num" id="tm-stat-min">0</div></div>
+                <div class="stat-card"><div class="stat-lbl">دانیشتنێن تمامکری</div><div class="stat-num" id="tm-stat-sess">0</div></div>
+              </div>
+              <div class="field">
+                <label for="tm-custom-min">دەمێ دەستکرد (خولەک)</label>
+                <div class="row">
+                  <input class="input" id="tm-custom-min" type="number" min="1" max="180" value="45" style="flex:1;">
+                  <button type="button" class="btn btn-secondary" onclick="Zhir.applyCustomTimer()">دانان</button>
+                </div>
+              </div>
+              <label class="check-row mt-3"><input type="checkbox" id="tm-sound-on" checked> دەنگێ ئاگەهدارکرنێ ل دەمێ بدوماهیهاتنێ</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TASKS -->
+        <section class="page-view" id="page-tasks">
+          <div class="card mb-4">
+            <div class="card-header"><div class="card-title">زێدەکرنا کارەکێ نوو</div></div>
+            <form class="row" onsubmit="Zhir.addTask(event)">
+              <input class="input" id="tk-title" style="flex:2;min-width:180px;" placeholder="بۆ نموونە: خواندنا بەشێ دووێ یێ فیزیایێ">
+              <input class="input" id="tk-subject" style="flex:1;min-width:120px;" placeholder="ماددە">
+              <select class="select" id="tk-prio" style="width:auto;">
+                <option value="high">گرنگیا بلند</option>
+                <option value="med" selected>ناڤنجی</option>
+                <option value="low">نزم</option>
+              </select>
+              <button type="submit" class="btn btn-primary">+ زێدەکرن</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="row">
+                <button type="button" class="btn btn-primary btn-sm" id="tk-f-all" onclick="Zhir.setTaskFilter('all')">هەمی</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tk-f-todo" onclick="Zhir.setTaskFilter('todo')">ماین</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tk-f-done" onclick="Zhir.setTaskFilter('done')">تمامکری</button>
+              </div>
+              <span class="muted text-sm" id="tk-summary">0 / 0</span>
+            </div>
+            <div class="pbar mb-4"><div class="pbar-fill" id="tk-pbar" style="width:0%;"></div></div>
+            <div id="tasks-list"></div>
+          </div>
+        </section>
+
+        <!-- 5. FLASHCARDS -->
+        <section class="page-view" id="page-flashcards">
+          <div class="between mb-4">
+            <h2 style="font-size:19px;font-weight:800;">فلاشکارت (سیستەمێ SM-2)</h2>
+            <div class="row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.exportDecks()">هنارتن JSON</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="Zhir.openModal('modal-deck')">+ کۆمەلا نوو</button>
+            </div>
+          </div>
+
+          <div id="fc-decks-view">
+            <div class="grid-3" id="fc-decks-grid"></div>
+          </div>
+
+          <div id="fc-study-view" class="hidden">
+            <div class="between mb-3">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.exitDeck()">→ ڤەگەڕیان</button>
+              <div class="row">
+                <button type="button" class="btn btn-primary btn-sm" id="fcm-flip" onclick="Zhir.setStudyMode('flip')">زڤڕاندن</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="fcm-mcq" onclick="Zhir.setStudyMode('mcq')">هەلبژارتن</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="fcm-type" onclick="Zhir.setStudyMode('type')">نڤیسین</button>
+              </div>
+              <button type="button" class="btn btn-success btn-sm" onclick="Zhir.openModal('modal-card')">+ کارت</button>
+            </div>
+            <div class="card" id="fc-study-area"></div>
+          </div>
+        </section>
+
+        <!-- 6. GRADES -->
+        <section class="page-view" id="page-grades">
+          <div class="between mb-4">
+            <h2 style="font-size:19px;font-weight:800;">نمرە و تێکڕایا من</h2>
+            <div class="row">
+              <button type="button" class="btn btn-primary btn-sm" id="gr-m-uni" onclick="Zhir.setGradeMode('uni')">زانکۆ (GPA)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="gr-m-school" onclick="Zhir.setGradeMode('school')">قوتابخانە (٪)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.exportGradesCSV()">CSV</button>
+            </div>
+          </div>
+
+          <div class="grid-3 mb-4" id="grades-stats"></div>
+
+          <div class="grid-2 mb-4">
+            <div class="card">
+              <div class="card-header"><div class="card-title">زێدەکرنا نمرەیێ</div></div>
+              <form onsubmit="Zhir.addGrade(event)">
+                <div class="field"><label for="gr-name">ناڤێ ماددەی</label><input class="input" id="gr-name" placeholder="بۆ نموونە: بیرکاری"></div>
+                <div class="grid-2">
+                  <div class="field"><label for="gr-score">نمرە (٠ - ١٠٠)</label><input class="input" id="gr-score" type="number" min="0" max="100" step="0.1" placeholder="88"></div>
+                  <div class="field" id="gr-credit-wrap"><label for="gr-credit">یەکە / Credits</label><input class="input" id="gr-credit" type="number" min="1" max="20" value="3"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block mt-3">+ زێدەکرن</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">حاسیبەیا فاینالێ</div></div>
+              <div class="grid-3">
+                <div class="field"><label>کۆشش (سەعی)</label><input class="input" id="fin-cur" type="number" placeholder="32"></div>
+                <div class="field"><label>نمرەیا کۆششی</label><input class="input" id="fin-w" type="number" value="40"></div>
+                <div class="field"><label>ئامانج (ژ ١٠٠)</label><input class="input" id="fin-target" type="number" value="80"></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block mt-2" onclick="Zhir.calcFinal()">هەژمارکرن</button>
+              <div id="fin-result" class="mt-3 text-sm" style="font-weight:700;"></div>
+            </div>
+          </div>
+
+          <div class="card mb-4">
+            <div class="card-header"><div class="card-title">گرافێ نمرەیان</div></div>
+            <div class="bar-chart" id="grades-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">لیستا ماددەیان</div></div>
+            <div id="grades-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. AI TEACHER -->
+        <section class="page-view" id="page-teacher">
+          <div class="card mb-3">
+            <div class="row between">
+              <div class="row">
+                <select class="select" id="ai-subject" style="width:auto;">
+                  <option value="گشتی">گشتی</option>
+                  <option value="بیرکاری">بیرکاری</option>
+                  <option value="فیزیا">فیزیا</option>
+                  <option value="کیمیا">کیمیا</option>
+                  <option value="زیندەوەرزانی">زیندەوەرزانی</option>
+                  <option value="کوردی">کوردی</option>
+                  <option value="عەرەبی">عەرەبی</option>
+                  <option value="ئینگلیزی">ئینگلیزی</option>
+                  <option value="کۆمپیوتەر">کۆمپیوتەر</option>
+                </select>
+                <select class="select" id="ai-style" style="width:auto;">
+                  <option value="شڕۆڤەیا ساناهی">شڕۆڤەیا ساناهی</option>
+                  <option value="کورتکرن">کورتکرن</option>
+                  <option value="پرسیار و بەرسڤ">پرسیار و بەرسڤ</option>
+                  <option value="نموونە">نموونە</option>
+                  <option value="پلانا خواندنێ">پلانا خواندنێ</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.clearTeacherChat()">پاقژکرنا چاتێ</button>
+            </div>
+            <div id="ai-key-banner" class="mt-3 text-sm" style="background:var(--warning-soft);border:1px solid rgba(245,158,11,0.35);color:#FCD34D;padding:8px 12px;border-radius:10px;">
+              بۆ بەرسڤێن زیرەکیا دەستکرد (Gemini)، کلیلا خۆ یا بێبەرامبەر یا API د بەشێ <button type="button" style="color:#fff;text-decoration:underline;font-weight:700;" onclick="Zhir.go('tools')">ئامیر و ڕێکخستن</button> دا دانە.
+            </div>
+          </div>
+
+          <div class="card chat-box">
+            <div class="chat-msgs" id="ai-msgs"></div>
+            <form class="chat-input-row" onsubmit="Zhir.sendTeacherMsg(event)">
+              <input class="input" id="ai-input" placeholder="پرسیارەکێ ژ ماموستایێ زیرەک بکە..." style="flex:1;">
+              <button type="submit" class="btn btn-primary" id="ai-send-btn">هنارتن</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 8. TOOLS & SETTINGS -->
+        <section class="page-view" id="page-tools">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">تێبینیێن بلەز</div></div>
+              <form class="row mb-3" onsubmit="Zhir.addNote(event)">
+                <input class="input" id="nt-input" placeholder="تێبینیەکا نوو بنڤیسە..." style="flex:1;">
+                <button type="submit" class="btn btn-primary btn-sm">+ زێدەکرن</button>
+              </form>
+              <div id="notes-list" style="max-height:260px;overflow-y:auto;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">حاسیبە</div></div>
+              <div class="calc-screen" id="calc-disp">0</div>
+              <div class="calc-grid">
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('C')">C</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('(')">(</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey(')')">)</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('/')">÷</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('7')">7</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('8')">8</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('9')">9</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('*')">×</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('4')">4</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('5')">5</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('6')">6</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('-')">−</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('1')">1</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('2')">2</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('3')">3</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('+')">+</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('0')">0</button>
+                <button type="button" class="calc-key" onclick="Zhir.calcKey('.')">.</button>
+                <button type="button" class="calc-key op" onclick="Zhir.calcKey('B')">⌫</button>
+                <button type="button" class="calc-key eq" onclick="Zhir.calcKey('=')">=</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">کلیلا زیرەکیا دەستکرد (Gemini API)</div></div>
+              <p class="muted text-sm mb-3">کلیلا بێبەرامبەر ژ <strong>aistudio.google.com</strong> وەربگرە و ل ڤێرێ دانە داکو «ماموستایێ زیرەک» و «ژیرۆ AI» کار بکەن. بتنێ ل سەر ئامیرێ تە دهێتە هەلگرتن.</p>
+              <div class="field">
+                <label for="set-api-key">Gemini API Key</label>
+                <input class="input" id="set-api-key" type="password" dir="ltr" placeholder="AIzaSy...">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="Zhir.saveApiKey()">هەلگرتنا کلیلێ</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">ڕەنگێ بەرنامەی و پاراستنا داتایان</div></div>
+              <div class="row mb-4">
+                <button type="button" class="color-dot" style="background:#6366F1;" onclick="Zhir.setTheme('indigo')" title="شینی مۆر"></button>
+                <button type="button" class="color-dot" style="background:#10B981;" onclick="Zhir.setTheme('emerald')" title="کەسک"></button>
+                <button type="button" class="color-dot" style="background:#F43F5E;" onclick="Zhir.setTheme('rose')" title="سوور"></button>
+                <button type="button" class="color-dot" style="background:#F59E0B;" onclick="Zhir.setTheme('amber')" title="زەرد"></button>
+                <button type="button" class="color-dot" style="background:#06B6D4;" onclick="Zhir.setTheme('cyan')" title="ئاسمانی"></button>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.exportBackup()">داگرتنا باکئەپ (JSON)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.openProfile()">پڕۆفایل و هەژمار</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn active" data-page="dashboard" onclick="Zhir.go('dashboard')"><span>🏠</span><span>سەرەکی</span></button>
+      <button type="button" class="bnav-btn" data-page="mybook" onclick="Zhir.go('mybook')"><span>📚</span><span>پەرتووک</span></button>
+      <button type="button" class="bnav-btn" data-page="tasks" onclick="Zhir.go('tasks')"><span>✅</span><span>کار</span></button>
+      <button type="button" class="bnav-btn" data-page="timer" onclick="Zhir.go('timer')"><span>⏱</span><span>تایمەر</span></button>
+      <button type="button" class="bnav-btn" onclick="Zhir.toggleSidebar(true)"><span>☰</span><span>زیاتر</span></button>
+    </nav>
+
+    <!-- ZHIRO 2.0 FLOATING -->
+    <div id="zhiro-tip" class="zhiro-tip hidden"></div>
+    <button type="button" class="zhiro-fab" id="zhiro-fab" onclick="Zhir.toggleZhiroDrawer()" aria-label="ژیرۆ 2.0"></button>
+
+    <div class="zhiro-drawer hidden" id="zhiro-drawer">
+      <div class="zhiro-head">
+        <div class="row" style="gap:8px;">
+          <div id="zd-avatar" style="cursor:pointer;" onclick="Zhir.petZhiro()"></div>
+          <div>
+            <div style="font-weight:800;font-size:14px;">ژیرۆ 2.0</div>
+            <div class="text-sm muted" id="zd-status">ئامادەیە بۆ هاریکاریێ</div>
+          </div>
+        </div>
+        <div class="row" style="gap:4px;">
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="Zhir.setZhiroVisible(false)" title="ڤەشارتن">−</button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="Zhir.toggleZhiroDrawer(false)" title="گرتن">✕</button>
+        </div>
+      </div>
+      <div class="zhiro-tabs">
+        <button type="button" class="z-tab active" id="zt-chat" onclick="Zhir.setZhiroTab('chat')">فرمان</button>
+        <button type="button" class="z-tab" id="zt-plan" onclick="Zhir.setZhiroTab('plan')">پلان</button>
+        <button type="button" class="z-tab" id="zt-tools" onclick="Zhir.setZhiroTab('tools')">ئامیر</button>
+        <button type="button" class="z-tab" id="zt-style" onclick="Zhir.setZhiroTab('style')">شێوە</button>
+      </div>
+      <div class="zhiro-body" id="zhiro-body"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN READER -->
+  <div id="reader-overlay" class="hidden">
+    <div class="reader-bar">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.closeReader()">→ گرتن</button>
+      <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="rd-title"></div>
+      <div class="row" style="gap:6px;">
+        <button type="button" class="icon-btn" style="width:34px;height:34px;" onclick="Zhir.readerFont(-2)">A-</button>
+        <button type="button" class="icon-btn" style="width:34px;height:34px;" onclick="Zhir.readerFont(2)">A+</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="Zhir.askTeacherFromReader()">پرسیار</button>
+      </div>
+    </div>
+    <div class="reader-body" id="rd-body"></div>
+    <div class="reader-foot">
+      <div class="row" style="gap:6px;">
+        <span class="text-sm muted">پێشکەفتن:</span>
+        <input type="range" id="rd-prog" min="0" max="100" value="0" oninput="Zhir.updateBookProg(this.value)">
+        <span class="text-sm" id="rd-prog-lbl">0%</span>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button type="button" class="btn btn-success btn-sm" onclick="Zhir.saveReaderProgress()">تۆمارکرن (+10 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop hidden" id="modal-forgot" onclick="Zhir.bgClose(event,'modal-forgot')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">پەیڤا نهێنی ژ بیر کرییە؟</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-forgot')">✕</button></div>
+      <p class="muted text-sm mb-3">چونکی داتا بتنێ ل سەر ئامیرێ تە دهێنە هەلگرتن، دشێی ئیمەیلێ خۆ بنڤیسی و پەیڤەکا نهێنی یا نوو دانێی.</p>
+      <div class="field"><label>ئیمەیل</label><input class="input" id="fg-email" type="email" dir="ltr"></div>
+      <div class="field"><label>پەیڤا نهێنی یا نوو (ل کێمێ ٦ پیت)</label><input class="input" id="fg-pass" type="password" dir="ltr"></div>
+      <button type="button" class="btn btn-primary btn-block mt-3" onclick="Zhir.resetPassword()">گوهۆڕینا پەیڤا نهێنی</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-profile" onclick="Zhir.bgClose(event,'modal-profile')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">پڕۆفایل و هەژمار</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-profile')">✕</button></div>
+      <div class="field"><label>ناڤێ تەمام</label><input class="input" id="pr-name"></div>
+      <div class="field"><label>پشک / قوتابخانە</label><input class="input" id="pr-detail"></div>
+      <div class="field"><label>ئامانجێ خولەکێن ڕۆژانە</label><input class="input" id="pr-goal" type="number" min="10" max="600"></div>
+      <button type="button" class="btn btn-primary btn-block mt-2" onclick="Zhir.saveProfile()">هەلگرتنا گوهۆڕینان</button>
+      <hr style="border:none;border-top:1px solid var(--border-subtle);margin:16px 0;">
+      <div class="row between">
+        <button type="button" class="btn btn-secondary" onclick="Zhir.logout()">دەرکەفتن ژ هەژمارێ</button>
+        <button type="button" class="btn btn-danger" onclick="Zhir.deleteAccount()">ژێبرنا هەژمارێ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-book" onclick="Zhir.bgClose(event,'modal-book')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">زێدەکرنا پەرتووک / مەلزەمە</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-book')">✕</button></div>
+      <form onsubmit="Zhir.saveBook(event)">
+        <div class="field"><label>ناڤونیشان</label><input class="input" id="nb-title" required placeholder="بۆ نموونە: مەلزەما فیزیایێ - بەشێ ١"></div>
+        <div class="grid-2">
+          <div class="field"><label>جۆر</label><select class="select" id="nb-type"><option>مەلزەمە</option><option>پەرتووک</option><option>کورتکرای</option></select></div>
+          <div class="field"><label>ماددە</label><input class="input" id="nb-subject" placeholder="فیزیا"></div>
+        </div>
+        <div class="field"><label>فایل بار بکە (PDF، وێنە، TXT — ئارەزوومەندانە)</label><input class="input" id="nb-file" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp"></div>
+        <div class="field"><label>یان دەق بنڤیسە</label><textarea class="textarea" id="nb-text" placeholder="تێبینی یان دەقێ پەرتووکێ..."></textarea></div>
+        <div class="field">
+          <label>ڕەنگێ بەرگی</label>
+          <div class="row" id="nb-colors">
+            <button type="button" class="color-dot active" style="background:#4F46E5;" onclick="Zhir.pickBookColor('#4F46E5',this)"></button>
+            <button type="button" class="color-dot" style="background:#059669;" onclick="Zhir.pickBookColor('#059669',this)"></button>
+            <button type="button" class="color-dot" style="background:#E11D48;" onclick="Zhir.pickBookColor('#E11D48',this)"></button>
+            <button type="button" class="color-dot" style="background:#D97706;" onclick="Zhir.pickBookColor('#D97706',this)"></button>
+            <button type="button" class="color-dot" style="background:#0284C7;" onclick="Zhir.pickBookColor('#0284C7',this)"></button>
+            <button type="button" class="color-dot" style="background:#7C3AED;" onclick="Zhir.pickBookColor('#7C3AED',this)"></button>
+            <button type="button" class="color-dot" style="background:#DB2777;" onclick="Zhir.pickBookColor('#DB2777',this)"></button>
+            <button type="button" class="color-dot" style="background:#334155;" onclick="Zhir.pickBookColor('#334155',this)"></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block mt-3">هەلگرتن</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-exam" onclick="Zhir.bgClose(event,'modal-exam')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">زێدەکرنا تاقیکرنێ</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-exam')">✕</button></div>
+      <div class="field"><label>ناڤێ ماددەی</label><input class="input" id="ex-name" placeholder="بۆ نموونە: کیمیا"></div>
+      <div class="field"><label>ڕێکەفت</label><input class="input" id="ex-date" type="date"></div>
+      <button type="button" class="btn btn-primary btn-block mt-3" onclick="Zhir.addExam()">زێدەکرن</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-deck" onclick="Zhir.bgClose(event,'modal-deck')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">کۆمەلا فلاشکارتان یا نوو</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-deck')">✕</button></div>
+      <div class="field"><label>ناڤێ کۆمەلێ</label><input class="input" id="dk-name" placeholder="بۆ نموونە: زاراوێن ئینگلیزی"></div>
+      <div class="field"><label>ماددە</label><input class="input" id="dk-sub" placeholder="ئینگلیزی"></div>
+      <button type="button" class="btn btn-primary btn-block mt-3" onclick="Zhir.addDeck()">دروستکرن</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-card" onclick="Zhir.bgClose(event,'modal-card')">
+    <div class="modal-box">
+      <div class="card-header"><div class="card-title">زێدەکرنا کارتا نوو</div><button type="button" class="icon-btn" onclick="Zhir.closeModal('modal-card')">✕</button></div>
+      <div class="field"><label>پرسیار (ڕووێ پێشیێ)</label><textarea class="textarea" id="cd-front"></textarea></div>
+      <div class="field"><label>بەرسڤ (ڕووێ پاشیێ)</label><textarea class="textarea" id="cd-back"></textarea></div>
+      <button type="button" class="btn btn-primary btn-block mt-3" onclick="Zhir.addCard()">زێدەکرن</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // ---- SAFE STORAGE (never throws even in strict WebViews) ----
+    var memStore = {};
+    var LS = {
+      get: function (k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+      },
+      set: function (k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = String(v); }
+      },
+      del: function (k) {
+        try { window.localStorage.removeItem(k); } catch (e) { delete memStore[k]; }
+      }
+    };
+
+    // ---- INDEXEDDB FOR REAL FILES (MY BOOK) ----
+    var DB = {
+      db: null,
+      open: function () {
+        return new Promise(function (resolve) {
+          if (DB.db) return resolve(DB.db);
+          if (!window.indexedDB) return resolve(null);
+          try {
+            var req = indexedDB.open("zhir_files_db", 1);
+            req.onupgradeneeded = function (e) {
+              var d = e.target.result;
+              if (!d.objectStoreNames.contains("files")) d.createObjectStore("files", { keyPath: "id" });
+            };
+            req.onsuccess = function (e) { DB.db = e.target.result; resolve(DB.db); };
+            req.onerror = function () { resolve(null); };
+          } catch (err) { resolve(null); }
+        });
+      },
+      put: function (id, blob, name, type) {
+        return DB.open().then(function (d) {
+          if (!d) return false;
+          return new Promise(function (res) {
+            try {
+              var tx = d.transaction("files", "readwrite");
+              tx.objectStore("files").put({ id: id, blob: blob, name: name, type: type, size: blob.size || 0 });
+              tx.oncomplete = function () { res(true); };
+              tx.onerror = function () { res(false); };
+            } catch (e) { res(false); }
+          });
+        });
+      },
+      get: function (id) {
+        return DB.open().then(function (d) {
+          if (!d) return null;
+          return new Promise(function (res) {
+            try {
+              var tx = d.transaction("files", "readonly");
+              var r = tx.objectStore("files").get(id);
+              r.onsuccess = function () { res(r.result || null); };
+              r.onerror = function () { res(null); };
+            } catch (e) { res(null); }
+          });
+        });
+      },
+      del: function (id) {
+        return DB.open().then(function (d) {
+          if (!d) return;
+          try {
+            var tx = d.transaction("files", "readwrite");
+            tx.objectStore("files").delete(id);
+          } catch (e) {}
+        });
+      }
+    };
+
+    // ---- HELPERS ----
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function uid() { return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7); }
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function simpleHash(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24); }
+      return "h_" + (h >>> 0).toString(36);
+    }
+    function toast(msg) {
+      var wrap = $("toast-wrap");
+      if (!wrap) return;
+      var el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+    }
+    function safeEvalMath(expr) {
+      var cleaned = String(expr || "").replace(/[^0-9+\-*/().\s]/g, "").trim();
+      if (!cleaned) return null;
+      try {
+        var fn = new Function("return (" + cleaned + ")");
+        var val = fn();
+        if (typeof val === "number" && isFinite(val)) return Math.round(val * 100000) / 100000;
+      } catch (e) {}
+      return null;
+    }
+
+    // ---- ZHIRO SVG RENDERER (6 moods x 4 accessories) ----
+    function zhiroSVG(size, mood, acc) {
+      mood = mood || "happy";
+      acc = acc || "none";
+      var eyes = '<circle cx="49" cy="54" r="5" fill="#38BDF8"/><circle cx="71" cy="54" r="5" fill="#38BDF8"/>';
+      var mouth = '<path d="M51 64 Q60 70 69 64" stroke="#10B981" stroke-width="3" stroke-linecap="round" fill="none"/>';
+      if (mood === "excited") {
+        eyes = '<path d="M44 54 L49 49 L54 54" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M66 54 L71 49 L76 54" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+        mouth = '<path d="M49 62 Q60 73 71 62 Z" fill="#10B981"/>';
+      } else if (mood === "focus") {
+        eyes = '<rect x="43" y="51" width="12" height="5" rx="2.5" fill="#38BDF8"/><rect x="65" y="51" width="12" height="5" rx="2.5" fill="#38BDF8"/>';
+        mouth = '<line x1="53" y1="65" x2="67" y2="65" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>';
+      } else if (mood === "think") {
+        eyes = '<circle cx="49" cy="52" r="4.5" fill="#A78BFA"/><circle cx="71" cy="55" r="5" fill="#A78BFA"/>';
+        mouth = '<circle cx="62" cy="65" r="3" fill="#A78BFA"/>';
+      } else if (mood === "sleep") {
+        eyes = '<path d="M44 55 Q49 59 54 55" stroke="#64748B" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M66 55 Q71 59 76 55" stroke="#64748B" stroke-width="3" stroke-linecap="round" fill="none"/>';
+        mouth = '<line x1="56" y1="65" x2="64" y2="65" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>';
+      } else if (mood === "proud") {
+        eyes = '<path d="M44 55 Q49 49 54 55" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M66 55 Q71 49 76 55" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+        mouth = '<path d="M49 63 Q60 72 71 63" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+      }
+      var accSvg = "";
+      if (acc === "cap") {
+        accSvg = '<polygon points="60,12 24,26 60,36 96,26" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/><line x1="92" y1="27" x2="92" y2="42" stroke="#F59E0B" stroke-width="2.5"/><circle cx="92" cy="43" r="3" fill="#F59E0B"/>';
+      } else if (acc === "headphones") {
+        accSvg = '<path d="M18 54 C18 16 102 16 102 54" stroke="#F43F5E" stroke-width="6" fill="none"/><rect x="10" y="44" width="13" height="26" rx="6" fill="#F43F5E"/><rect x="97" y="44" width="13" height="26" rx="6" fill="#F43F5E"/>';
+      } else if (acc === "glasses") {
+        accSvg = '<rect x="39" y="46" width="20" height="14" rx="4" fill="none" stroke="#F59E0B" stroke-width="2.5"/><rect x="61" y="46" width="20" height="14" rx="4" fill="none" stroke="#F59E0B" stroke-width="2.5"/><line x1="59" y1="53" x2="61" y2="53" stroke="#F59E0B" stroke-width="2.5"/>';
+      }
+      return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        + '<line x1="60" y1="15" x2="60" y2="28" stroke="#6366F1" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<circle cx="60" cy="13" r="5.5" fill="#38BDF8"/>'
+        + '<rect x="24" y="28" width="72" height="58" rx="22" fill="#171C28" stroke="#6366F1" stroke-width="4"/>'
+        + '<rect x="14" y="47" width="10" height="20" rx="5" fill="#6366F1"/>'
+        + '<rect x="96" y="47" width="10" height="20" rx="5" fill="#6366F1"/>'
+        + '<rect x="35" y="40" width="50" height="32" rx="12" fill="#090B10"/>'
+        + eyes + mouth + accSvg
+        + '<rect x="42" y="90" width="36" height="15" rx="7.5" fill="#1E2534" stroke="#2C364C" stroke-width="2"/>'
+        + '</svg>';
+    }
+
+    // ---- APP STATE ----
+    var state = {
+      user: null,
+      data: null,
+      page: "dashboard",
+      signupLevel: "uni",
+      signupColor: "#6366F1",
+      bookView: "grid",
+      bookColor: "#4F46E5",
+      readerBookId: null,
+      readerFontSize: 16,
+      readerObjUrl: null,
+      taskFilter: "all",
+      gradeMode: "uni",
+      activeDeckId: null,
+      studyMode: "flip",
+      studyIdx: 0,
+      studyFlipped: false,
+      zhiroTab: "chat",
+      zhiroOpen: false,
+      zhiroVisible: true,
+      calcExpr: "",
+      timer: { mode: "focus", total: 1500, left: 1500, running: false, iv: null },
+      audio: { ctx: null, node: null, active: null }
+    };
+
+    var PAGE_TITLES = {
+      dashboard: "سەرەکی",
+      mybook: "My book — پەرتووکخانە",
+      timer: "تایمەرێ تەرکیزێ",
+      tasks: "کارێن من",
+      flashcards: "فلاشکارت",
+      grades: "نمرێن من",
+      teacher: "ماموستایێ زیرەک",
+      tools: "ئامیر و ڕێکخستن"
+    };
+
+    var QUOTES = [
+      "هەر ڕۆژێ ٢٥ خولەکێن تەرکیزێ جوداهیەکا مەزن دروست دکەن.",
+      "سەرکەفتن ئەنجامێ پێنگاڤێن بچووک و بەردەوامە.",
+      "ئەڤرۆ خۆ بماندوو بکە دا سبەهی ب شانازی بژیت.",
+      "خواندنا زیرەک باشترە ژ خواندنا درێژ و بێ پلان."
+    ];
+
+    function defaultData(level) {
+      var tk = todayKey();
+      var heat = {};
+      heat[tk] = 1;
+      return {
+        xp: 50,
+        streak: 1,
+        goalMin: 60,
+        todayMin: 0,
+        todaySessions: 0,
+        todayCards: 0,
+        lastDay: tk,
+        theme: "indigo",
+        apiKey: "",
+        heat: heat,
+        zhiro: { mood: "happy", acc: "none", chat: [{ role: "ai", text: "سلاڤ! ئەز ژیرۆ 2.0ـم 🤖\nدشێی فرمانان بدەیە من، وەک:\n• تایمەر 25\n• کار: خواندنا فیزیایێ\n• نمرە بیرکاری 90\n• حساب 15 * 4\n• بچۆ فلاشکارت" }] },
+        books: [
+          { id: "bk1", title: "ڕێبەرێ خواندنا زیرەک", type: "پەرتووک", subject: "گشتی", color: "#4F46E5", progress: 25, hasFile: false, fileType: "text", size: 1200, updated: Date.now(), text: "١. ڕێکا پۆمۆدۆرۆ:\n٢٥ خولەکان ب تەرکیزەکا تەمام بخوینە و پاشی ٥ خولەکان پشووێ بدە. پشتی ٤ دانیشتنان ١٥ خولەکان پشووێ بدە.\n\n٢. دووبارەکرنا ب مەودا (SM-2):\nفلاشکارتێن ب زەحمەت زووتر دووبارە بکە و یێن ساناهی پشتی چەند ڕۆژان.\n\n٣. تاقیکرنا چالاک:\nپشتی خواندنا هەر لاپەڕەیەکی، پەرتووکێ بگرە و ب پەیڤێن خۆ کورت بکە." },
+          { id: "bk2", title: "کورتکرایا فیزیایێ - میکانیک", type: "مەلزەمە", subject: "فیزیا", color: "#0284C7", progress: 10, hasFile: false, fileType: "text", size: 950, updated: Date.now() - 10000, text: "یاسایێن نیوتنی یێن لڤینێ:\n• یاسایا ئێکێ (بەردەوامی): هەر تەنەک ل سەر ڕەوشا خۆ دمینیت هەتا هێزەکا دەرەکی کار لێ بکەت.\n• یاسایا دووێ: F = m × a\n• یاسایا سێیێ: بۆ هەر کریارەکێ کارڤەدانەکا یەکسان و بەروڤاژی هەیە." },
+          { id: "bk3", title: "یاسایێن سەرەکی یێن بیرکاریێ", type: "کورتکرای", subject: "بیرکاری", color: "#059669", progress: 40, hasFile: false, fileType: "text", size: 800, updated: Date.now() - 20000, text: "• ڕووبەرێ بازنەی: A = πr²\n• تەواوکاری و داتاشراو: (xⁿ)' = n·xⁿ⁻¹\n• یاسایا فیساگۆرس: a² + b² = c²" }
+        ],
+        tasks: [
+          { id: "t1", title: "تاقیکرنا تایمەرێ ٢٥ خولەکی", subject: "گشتی", prio: "med", done: false },
+          { id: "t2", title: "پێداچوونا ٤ فلاشکارتان", subject: "ئینگلیزی", prio: "low", done: false }
+        ],
+        decks: [
+          { id: "d1", name: "زاراوێن ئینگلیزی", subject: "ئینگلیزی", cards: [
+            { id: "c1", front: "Knowledge", back: "زانین", iv: 1, ease: 2.5, reps: 0, due: 0 },
+            { id: "c2", front: "Consistent", back: "بەردەوام / جێگیر", iv: 1, ease: 2.5, reps: 0, due: 0 },
+            { id: "c3", front: "Achievement", back: "دەستکەفت", iv: 1, ease: 2.5, reps: 0, due: 0 },
+            { id: "c4", front: "Focus", back: "تەرکیزکرن", iv: 1, ease: 2.5, reps: 0, due: 0 }
+          ]},
+          { id: "d2", name: "فیزیا — یاسا", subject: "فیزیا", cards: [
+            { id: "c5", front: "یاسایا دووێ یا نیوتنی", back: "F = m × a", iv: 1, ease: 2.5, reps: 0, due: 0 },
+            { id: "c6", front: "یاسایا ئۆم", back: "V = I × R", iv: 1, ease: 2.5, reps: 0, due: 0 }
+          ]}
+        ],
+        grades: [
+          { id: "g1", name: "بیرکاری", score: 88, credit: 3, mode: level === "school" ? "school" : "uni" },
+          { id: "g2", name: "فیزیا", score: 82, credit: 3, mode: level === "school" ? "school" : "uni" },
+          { id: "g3", name: "ئینگلیزی", score: 92, credit: 2, mode: level === "school" ? "school" : "uni" }
+        ],
+        exams: [
+          { id: "e1", name: "فیزیا", date: todayKey() }
+        ],
+        notes: [
+          { id: "n1", text: "بخێرهاتی بۆ بەشێ تێبینیێن بلەز!" }
+        ],
+        teacherChat: [
+          { role: "ai", text: "سلاڤ! ئەز ماموستایێ تە یێ زیرەکم. ماددەی هەلبژێرە و هەر پرسیارەکا تە هەیە بنڤیسە!" }
+        ]
+      };
+    }
+
+    function getUsers() {
+      try { return JSON.parse(LS.get("zhir_users") || "{}"); } catch (e) { return {}; }
+    }
+    function saveUsers(u) { LS.set("zhir_users", JSON.stringify(u)); }
+    function saveData() {
+      if (!state.user || !state.data) return;
+      LS.set("zhir_data_" + state.user.email, JSON.stringify(state.data));
+    }
+    function loadData(email, level) {
+      try {
+        var raw = LS.get("zhir_data_" + email);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          var tk = todayKey();
+          if (parsed.lastDay !== tk) {
+            parsed.todayMin = 0; parsed.todaySessions = 0; parsed.todayCards = 0;
+            parsed.streak = (parsed.streak || 0) + 1;
+            parsed.lastDay = tk;
+            parsed.heat = parsed.heat || {};
+            parsed.heat[tk] = Math.max(1, parsed.heat[tk] || 0);
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      return defaultData(level);
+    }
+
+    function addXP(amount) {
+      if (!state.data) return;
+      state.data.xp = (state.data.xp || 0) + amount;
+      var tk = todayKey();
+      state.data.heat = state.data.heat || {};
+      state.data.heat[tk] = Math.min(4, (state.data.heat[tk] || 0) + 1);
+      saveData();
+      updateHeaderXP();
+    }
+    function updateHeaderXP() {
+      if (!state.data) return;
+      var xp = state.data.xp || 0;
+      var lvl = Math.floor(xp / 200) + 1;
+      var cur = xp % 200;
+      if ($("top-xp")) $("top-xp").textContent = "⚡ " + xp + " XP";
+      if ($("dash-level-badge")) $("dash-level-badge").textContent = "ئاستێ " + lvl + " • " + (lvl >= 5 ? "پڕۆفیشنال" : lvl >= 3 ? "چالاک" : "دەستپێک");
+      if ($("dash-xp-fill")) $("dash-xp-fill").style.width = Math.round((cur / 200) * 100) + "%";
+      if ($("dash-xp-txt")) $("dash-xp-txt").textContent = cur + " / 200 XP";
+      if ($("dash-streak-txt")) $("dash-streak-txt").textContent = "🔥 " + (state.data.streak || 1) + " ڕۆژ";
+    }
+
+    // ---- AUTH ----
+    function showAuthErr(msg) {
+      var el = $("auth-error");
+      if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+    function switchAuthTab(tab) {
+      showAuthErr("");
+      var isSu = tab === "signup";
+      $("tab-signup").classList.toggle("active", isSu);
+      $("tab-login").classList.toggle("active", !isSu);
+      $("form-signup").classList.toggle("hidden", !isSu);
+      $("form-login").classList.toggle("hidden", isSu);
+      $("auth-speech").textContent = isSu
+        ? "سلاڤ! هەژمارا خۆ دروست بکە و دا پێکڤە دەست ب خواندنێ بکەین!"
+        : "بخێرهاتییە ڤە! ئیمەیل و پەیڤا نهێنی بنڤیسە دا بەردەوام بین.";
+    }
+    function togglePw(id) {
+      var inp = $(id);
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    }
+    function checkPwStrength() {
+      var v = $("su-pass").value || "";
+      var s = 0;
+      if (v.length >= 6) s++;
+      if (/[A-Z0-9]/.test(v) && v.length >= 8) s++;
+      if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) s++;
+      var cols = ["#EF4444", "#F59E0B", "#10B981"];
+      var lbls = ["لاواز", "ناڤنجی", "بهێز"];
+      for (var i = 1; i <= 3; i++) {
+        $("pw-b" + i).style.background = i <= s ? cols[s - 1] : "var(--border-subtle)";
+      }
+      $("pw-lbl").textContent = v ? lbls[Math.max(0, s - 1)] : "";
+      $("pw-lbl").style.color = v ? cols[Math.max(0, s - 1)] : "var(--text-muted)";
+    }
+    function setSignupLevel(lvl) {
+      state.signupLevel = lvl;
+      $("lvl-uni").classList.toggle("active", lvl === "uni");
+      $("lvl-school").classList.toggle("active", lvl === "school");
+      $("su-uni-fields").classList.toggle("hidden", lvl !== "uni");
+      $("su-school-fields").classList.toggle("hidden", lvl !== "school");
+    }
+    function updateAvatarPreview() {
+      var n = ($("su-name").value || "").trim();
+      $("su-avatar-prev").textContent = n ? n.charAt(0).toUpperCase() : "ق";
+    }
+    function pickAvatarColor(col, btn) {
+      state.signupColor = col;
+      $("su-avatar-prev").style.background = col;
+      var dots = document.querySelectorAll("#form-signup .color-dot");
+      for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+    }
+    function handleSignup(e) {
+      if (e) e.preventDefault();
+      var name = ($("su-name").value || "").trim();
+      var email = ($("su-email").value || "").trim().toLowerCase();
+      var pass = $("su-pass").value || "";
+      var pass2 = $("su-pass2").value || "";
+      if (name.length < 2) return showAuthErr("هیڤیە ناڤێ خۆ یێ تەمام بنڤیسە.");
+      if (email.indexOf("@") < 1 || email.indexOf(".") < 3) return showAuthErr("هیڤیە ئیمەیلەکێ دروست بنڤیسە.");
+      if (pass.length < 6) return showAuthErr("پەیڤا نهێنی دڤێت ل کێمێ ٦ پیت بیت.");
+      if (pass !== pass2) return showAuthErr("هەر دوو پەیڤێن نهێنی وەک ئێک نینن.");
+      var users = getUsers();
+      if (users[email]) return showAuthErr("ئەڤ ئیمەیلە بەری نۆکە هاتییە تۆمارکرن. بچۆ بەشێ چووناژوور.");
+      var detail = state.signupLevel === "uni"
+        ? (($("su-dept").value || "زانکۆ").trim() + " • " + $("su-stage").value)
+        : (($("su-school").value || "قوتابخانە").trim() + " • " + $("su-grade").value);
+      var user = {
+        name: name, email: email, pass: simpleHash(pass),
+        level: state.signupLevel, detail: detail, color: state.signupColor
+      };
+      users[email] = user;
+      saveUsers(users);
+      LS.set("zhir_session", email);
+      enterApp(user, true);
+    }
+    function handleLogin(e) {
+      if (e) e.preventDefault();
+      var email = ($("li-email").value || "").trim().toLowerCase();
+      var pass = $("li-pass").value || "";
+      if (!email || !pass) return showAuthErr("هیڤیە ئیمەیل و پەیڤا نهێنی بنڤیسە.");
+      var users = getUsers();
+      var u = users[email];
+      if (!u || u.pass !== simpleHash(pass)) return showAuthErr("ئیمەیل یان پەیڤا نهێنی خەلەتە.");
+      if ($("li-remember").checked) LS.set("zhir_session", email);
+      enterApp(u, false);
+    }
+    function resetPassword() {
+      var email = ($("fg-email").value || "").trim().toLowerCase();
+      var np = $("fg-pass").value || "";
+      var users = getUsers();
+      if (!users[email]) return toast("ئەڤ ئیمەیلە ل سەر ڤی ئامیری نینە.");
+      if (np.length < 6) return toast("پەیڤا نهێنی یا نوو دڤێت ل کێمێ ٦ پیت بیت.");
+      users[email].pass = simpleHash(np);
+      saveUsers(users);
+      closeModal("modal-forgot");
+      toast("پەیڤا نهێنی ب سەرکەفتی هاتە گوهۆڕین!");
+      switchAuthTab("login");
+      $("li-email").value = email;
+    }
+    function enterApp(user, isNew) {
+      state.user = user;
+      state.data = loadData(user.email, user.level);
+      state.gradeMode = user.level === "school" ? "school" : "uni";
+      saveData();
+      document.documentElement.setAttribute("data-theme", state.data.theme || "indigo");
+      $("auth-screen").classList.add("hidden");
+      $("app-shell").classList.remove("hidden");
+      syncUserUI();
+      renderAll();
+      go("dashboard");
+      if (isNew) toast("بخێرهاتی " + user.name + "! (+50 XP)");
+    }
+    function syncUserUI() {
+      var u = state.user;
+      if (!u) return;
+      var ch = (u.name || "ق").charAt(0).toUpperCase();
+      $("sb-avatar").textContent = ch; $("sb-avatar").style.background = u.color || "#6366F1";
+      $("top-avatar").textContent = ch; $("top-avatar").style.background = u.color || "#6366F1";
+      $("sb-name").textContent = u.name;
+      $("sb-sub").textContent = u.detail || u.email;
+      $("dash-greet").textContent = "بخێرهاتی، " + u.name + "!";
+      $("set-api-key").value = state.data.apiKey || "";
+      $("ai-key-banner").classList.toggle("hidden", !!(state.data.apiKey && state.data.apiKey.trim()));
+      updateZhiroSprites();
+      updateHeaderXP();
+    }
+    function openProfile() {
+      $("pr-name").value = state.user.name;
+      $("pr-detail").value = state.user.detail || "";
+      $("pr-goal").value = state.data.goalMin || 60;
+      openModal("modal-profile");
+    }
+    function saveProfile() {
+      var n = ($("pr-name").value || "").trim();
+      if (n.length < 2) return toast("ناڤی ب دروستی بنڤیسە.");
+      state.user.name = n;
+      state.user.detail = ($("pr-detail").value || "").trim();
+      state.data.goalMin = Math.max(10, parseInt($("pr-goal").value, 10) || 60);
+      var users = getUsers();
+      users[state.user.email] = state.user;
+      saveUsers(users);
+      saveData();
+      syncUserUI();
+      renderDashboard();
+      closeModal("modal-profile");
+      toast("پڕۆفایل هاتە نووی کرن!");
+    }
+    function logout() {
+      LS.del("zhir_session");
+      stopSound();
+      if (state.timer.running) toggleTimer();
+      state.user = null;
+      state.data = null;
+      closeModal("modal-profile");
+      $("app-shell").classList.add("hidden");
+      $("auth-screen").classList.remove("hidden");
+      switchAuthTab("login");
+      toast("تۆ ژ هەژمارا خۆ دەرکەفتی.");
+    }
+    function deleteAccount() {
+      if (!window.confirm("تۆ پشتراستی کو دڤێت هەژمارا خۆ و هەمی داتایێن وێ ژێ ببەی؟")) return;
+      var email = state.user.email;
+      var users = getUsers();
+      delete users[email];
+      saveUsers(users);
+      LS.del("zhir_data_" + email);
+      logout();
+      toast("هەژمار هاتە ژێبرن.");
+    }
+
+    // ---- NAVIGATION & MODALS ----
+    function go(page) {
+      state.page = page;
+      var views = document.querySelectorAll(".page-view");
+      for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+      var target = $("page-" + page);
+      if (target) target.classList.add("active");
+      var navs = document.querySelectorAll(".nav-item, .bnav-btn");
+      for (var j = 0; j < navs.length; j++) {
+        navs[j].classList.toggle("active", navs[j].getAttribute("data-page") === page);
+      }
+      $("topbar-title").textContent = PAGE_TITLES[page] || "ژیر PRO";
+      toggleSidebar(false);
+      window.scrollTo(0, 0);
+      updateNavCounts();
+      if (page === "dashboard") renderDashboard();
+      if (page === "mybook") renderBooks();
+      if (page === "tasks") renderTasks();
+      if (page === "flashcards") renderDecks();
+      if (page === "grades") renderGrades();
+      if (page === "teacher") renderTeacherChat();
+      if (page === "tools") renderNotes();
+    }
+    function toggleSidebar(open) {
+      $("sidebar").classList.toggle("open", !!open);
+      $("sidebar-backdrop").classList.toggle("hidden", !open);
+    }
+    function openModal(id) { var m = $(id); if (m) m.classList.remove("hidden"); }
+    function closeModal(id) { var m = $(id); if (m) m.classList.add("hidden"); }
+    function bgClose(e, id) { if (e.target && e.target.id === id) closeModal(id); }
+
+    function updateNavCounts() {
+      if (!state.data) return;
+      $("nc-books").textContent = (state.data.books || []).length;
+      $("nc-tasks").textContent = (state.data.tasks || []).filter(function (t) { return !t.done; }).length;
+      var totalC = 0;
+      (state.data.decks || []).forEach(function (d) { totalC += (d.cards || []).length; });
+      $("nc-cards").textContent = totalC;
+    }
+
+    // ---- DASHBOARD ----
+    function ringHTML(label, val, max, color) {
+      var pct = Math.min(100, Math.round((val / Math.max(1, max)) * 100));
+      var r = 28, c = 2 * Math.PI * r;
+      var off = c - (pct / 100) * c;
+      return '<div class="ring-item"><div class="ring-wrap">'
+        + '<svg width="72" height="72" viewBox="0 0 72 72">'
+        + '<circle cx="36" cy="36" r="' + r + '" fill="none" stroke="#121620" stroke-width="7"/>'
+        + '<circle cx="36" cy="36" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 36 36)"/>'
+        + '</svg><div class="ring-val">' + pct + '%</div></div>'
+        + '<div class="text-sm" style="font-weight:700;">' + label + '</div>'
+        + '<div style="font-size:11px;color:var(--text-muted);">' + val + ' / ' + max + '</div></div>';
+    }
+    function renderDashboard() {
+      if (!state.data) return;
+      updateHeaderXP();
+      $("dash-quote").textContent = QUOTES[new Date().getDate() % QUOTES.length];
+      var doneT = state.data.tasks.filter(function (t) { return t.done; }).length;
+      $("dash-rings").innerHTML =
+        ringHTML("خواندن", state.data.todayMin || 0, state.data.goalMin || 60, "#6366F1")
+        + ringHTML("کار", doneT, Math.max(1, state.data.tasks.length), "#10B981")
+        + ringHTML("کارت", state.data.todayCards || 0, 10, "#F59E0B");
+
+      var hm = "";
+      var now = new Date();
+      for (var w = 11; w >= 0; w--) {
+        hm += '<div class="hm-col">';
+        for (var d = 0; d < 7; d++) {
+          var dt = new Date(now.getTime() - (w * 7 + (6 - d)) * 86400000);
+          var k = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+          var lv = Math.min(4, (state.data.heat && state.data.heat[k]) || 0);
+          hm += '<div class="hm-cell ' + (lv ? "hm-" + lv : "") + '" title="' + k + '"></div>';
+        }
+        hm += '</div>';
+      }
+      $("dash-heatmap").innerHTML = hm;
+
+      var ex = state.data.exams || [];
+      if (!ex.length) {
+        $("dash-exams").innerHTML = '<div class="muted text-sm">چ تاقیکرن نەهاتینە زێدەکرن.</div>';
+      } else {
+        var html = "";
+        ex.forEach(function (item) {
+          var diff = Math.ceil((new Date(item.date) - new Date(todayKey())) / 86400000);
+          var lbl = diff < 0 ? "بۆری" : diff === 0 ? "ئەڤرۆ!" : diff + " ڕۆژ ماینە";
+          html += '<div class="between mb-3" style="padding:9px 11px;background:var(--bg-elevated);border-radius:10px;">'
+            + '<div><div style="font-weight:700;">' + esc(item.name) + '</div><div style="font-size:11.5px;color:var(--text-muted);">' + esc(item.date) + '</div></div>'
+            + '<div class="row" style="gap:6px;"><span class="badge ' + (diff <= 2 ? "badge-danger" : "badge-warning") + '">' + lbl + '</span>'
+            + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delExam(\'' + item.id + '\')">✕</button></div></div>';
+        });
+        $("dash-exams").innerHTML = html;
+      }
+    }
+    function addExam() {
+      var n = ($("ex-name").value || "").trim();
+      var d = $("ex-date").value;
+      if (!n || !d) return toast("ناڤ و ڕێکەفتی بنڤیسە.");
+      state.data.exams.push({ id: uid(), name: n, date: d });
+      saveData();
+      closeModal("modal-exam");
+      $("ex-name").value = "";
+      renderDashboard();
+      toast("تاقیکرن هاتە زێدەکرن!");
+    }
+    function delExam(id) {
+      state.data.exams = state.data.exams.filter(function (e) { return e.id !== id; });
+      saveData();
+      renderDashboard();
+    }
+    function quickAsk(e) {
+      e.preventDefault();
+      var q = ($("dash-q-input").value || "").trim();
+      if (!q) return;
+      $("dash-q-input").value = "";
+      go("teacher");
+      $("ai-input").value = q;
+      sendTeacherMsg();
+    }
+
+    // ---- AMBIENT AUDIO (Web Audio API) ----
+    function stopSound() {
+      if (state.audio.node) {
+        try { state.audio.node.stop(); } catch (e) {}
+        try { state.audio.node.disconnect(); } catch (e) {}
+      }
+      state.audio.node = null;
+      state.audio.active = null;
+      ["rain", "white", "cafe"].forEach(function (k) {
+        var b = $("snd-" + k); if (b) b.classList.remove("active");
+      });
+    }
+    function toggleSound(type) {
+      if (state.audio.active === type) { stopSound(); return; }
+      stopSound();
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return toast("ئامیر پشتگیریا دەنگی ناکەت.");
+        if (!state.audio.ctx) state.audio.ctx = new AC();
+        var ctx = state.audio.ctx;
+        var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        var ch = buf.getChannelData(0);
+        var last = 0;
+        for (var i = 0; i < ch.length; i++) {
+          var w = Math.random() * 2 - 1;
+          if (type === "white") ch[i] = w * 0.12;
+          else if (type === "rain") { ch[i] = (last + 0.04 * w) / 1.04; last = ch[i]; ch[i] *= 0.8; }
+          else { ch[i] = (last + 0.015 * w) / 1.015; last = ch[i]; ch[i] *= 1.1; }
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        var gain = ctx.createGain(); gain.gain.value = 0.22;
+        src.connect(gain); gain.connect(ctx.destination);
+        src.start();
+        state.audio.node = src;
+        state.audio.active = type;
+        $("snd-" + type).classList.add("active");
+      } catch (e) { toast("نەشیا دەنگی کارا بکەت."); }
+    }
+    function playChime() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!state.audio.ctx) state.audio.ctx = new AC();
+        var ctx = state.audio.ctx;
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+        g.gain.setValueAtTime(0.18, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.72);
+      } catch (e) {}
+    }
+
+    // ---- MY BOOK ----
+    function openAddBook() {
+      $("nb-title").value = "";
+      $("nb-subject").value = "";
+      $("nb-text").value = "";
+      $("nb-file").value = "";
+      openModal("modal-book");
+    }
+    function pickBookColor(c, btn) {
+      state.bookColor = c;
+      var dots = document.querySelectorAll("#nb-colors .color-dot");
+      for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+    }
+    function setBookView(v) {
+      state.bookView = v;
+      renderBooks();
+    }
+    function saveBook(e) {
+      e.preventDefault();
+      var title = ($("nb-title").value || "").trim();
+      if (!title) return toast("ناڤونیشانی بنڤیسە.");
+      var fileInp = $("nb-file");
+      var file = fileInp.files && fileInp.files[0];
+      var id = uid();
+      var book = {
+        id: id, title: title, type: $("nb-type").value,
+        subject: ($("nb-subject").value || "گشتی").trim(),
+        color: state.bookColor, progress: 0,
+        hasFile: !!file, fileType: file ? (file.type || "file") : "text",
+        fileName: file ? file.name : "",
+        size: file ? file.size : ($("nb-text").value || "").length,
+        text: ($("nb-text").value || "").trim(),
+        updated: Date.now()
+      };
+      if (file && file.type && file.type.indexOf("text") === 0) {
+        var r = new FileReader();
+        r.onload = function () {
+          book.text = String(r.result || "");
+          book.hasFile = false; book.fileType = "text";
+          state.data.books.unshift(book); saveData();
+          closeModal("modal-book"); renderBooks(); updateNavCounts();
+          toast("پەرتووک هاتە زێدەکرن!");
+        };
+        r.readAsText(file);
+        return;
+      }
+      if (file) {
+        DB.put(id, file, file.name, file.type).then(function (ok) {
+          if (!ok) toast("ئامیر نەشیا فایلێ هەلبگریت، بەلێ ناڤ هاتە تۆمارکرن.");
+          state.data.books.unshift(book); saveData();
+          closeModal("modal-book"); renderBooks(); updateNavCounts();
+          toast("فایل ب سەرکەفتی هاتە هەلگرتن!");
+        });
+      } else {
+        state.data.books.unshift(book); saveData();
+        closeModal("modal-book"); renderBooks(); updateNavCounts();
+        toast("پەرتووک هاتە زێدەکرن!");
+      }
+    }
+    function delBook(id) {
+      if (!window.confirm("ڤێ پەرتووکێ ژێ ببەم؟")) return;
+      state.data.books = state.data.books.filter(function (b) { return b.id !== id; });
+      DB.del(id);
+      saveData(); renderBooks(); updateNavCounts();
+    }
+    function fmtSize(b) {
+      if (!b) return "0 KB";
+      if (b < 1024 * 1024) return Math.max(1, Math.round(b / 1024)) + " KB";
+      return (b / (1024 * 1024)).toFixed(1) + " MB";
+    }
+    function renderBooks() {
+      var all = state.data.books || [];
+      var q = ($("bk-search").value || "").trim().toLowerCase();
+      var ft = $("bk-filter-type").value;
+      var so = $("bk-sort").value;
+      var totalSize = 0, doneCnt = 0;
+      all.forEach(function (b) { totalSize += (b.size || 0); if ((b.progress || 0) >= 100) doneCnt++; });
+      $("book-stats").innerHTML =
+        '<div class="stat-card"><div class="stat-lbl">کۆمێ فایلان</div><div class="stat-num">' + all.length + '</div></div>'
+        + '<div class="stat-card"><div class="stat-lbl">تمامکری</div><div class="stat-num">' + doneCnt + '</div></div>'
+        + '<div class="stat-card"><div class="stat-lbl">مەلزەمە</div><div class="stat-num">' + all.filter(function (b) { return b.type === "مەلزەمە"; }).length + '</div></div>'
+        + '<div class="stat-card"><div class="stat-lbl">قەبارە</div><div class="stat-num">' + fmtSize(totalSize) + '</div></div>';
+
+      var cont = all.filter(function (b) { return (b.progress || 0) > 0 && b.progress < 100; }).slice(0, 5);
+      $("book-continue-card").classList.toggle("hidden", !cont.length);
+      $("book-continue-strip").innerHTML = cont.map(function (b) {
+        return '<div class="continue-item" onclick="Zhir.openReader(\'' + b.id + '\')">'
+          + '<div class="book-mini-cover" style="background:' + b.color + ';">' + esc(b.title.charAt(0)) + '</div>'
+          + '<div style="min-width:0;flex:1;"><div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(b.title) + '</div>'
+          + '<div class="pbar mt-2"><div class="pbar-fill" style="width:' + b.progress + '%;"></div></div>'
+          + '<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">' + b.progress + '%</div></div></div>';
+      }).join("");
+
+      var list = all.filter(function (b) {
+        if (ft !== "all" && b.type !== ft) return false;
+        if (q && (b.title + " " + b.subject).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      if (so === "title") list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+      else if (so === "progress") list.sort(function (a, b) { return (b.progress || 0) - (a.progress || 0); });
+      else list.sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
+
+      var box = $("books-container");
+      if (!list.length) {
+        box.innerHTML = '<div class="card muted" style="text-align:center;padding:32px;">چ پەرتووک نەهاتنە دیتن. کلیک ل «+ زێدەکرنا پەرتووکێ» بکە!</div>';
+        return;
+      }
+      if (state.bookView === "list") {
+        box.className = "books-list";
+        box.innerHTML = list.map(function (b) {
+          return '<div class="book-list-row"><div class="book-mini-cover" style="background:' + b.color + ';">' + esc(b.title.charAt(0)) + '</div>'
+            + '<div style="flex:1;min-width:0;cursor:pointer;" onclick="Zhir.openReader(\'' + b.id + '\')"><div style="font-weight:700;">' + esc(b.title) + '</div>'
+            + '<div class="text-sm muted">' + esc(b.type) + ' • ' + esc(b.subject) + ' • ' + b.progress + '%</div></div>'
+            + '<button type="button" class="btn btn-primary btn-sm" onclick="Zhir.openReader(\'' + b.id + '\')">خواندن</button>'
+            + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delBook(\'' + b.id + '\')">✕</button></div>';
+        }).join("");
+      } else {
+        box.className = "books-grid";
+        box.innerHTML = list.map(function (b) {
+          return '<div class="book-card"><div class="book-cover" style="background:' + b.color + ';" onclick="Zhir.openReader(\'' + b.id + '\')">'
+            + '<span class="badge" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(255,255,255,0.25);align-self:flex-start;">' + esc(b.type) + '</span>'
+            + '<div class="book-cover-title">' + esc(b.title) + '</div></div>'
+            + '<div class="book-body"><div class="book-meta"><span>' + esc(b.subject) + '</span><span>' + (b.progress || 0) + '%</span></div>'
+            + '<div class="pbar"><div class="pbar-fill" style="width:' + (b.progress || 0) + '%;"></div></div>'
+            + '<div class="between mt-2"><button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.openReader(\'' + b.id + '\')">ڤەکرن</button>'
+            + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delBook(\'' + b.id + '\')">ژێبرن</button></div></div></div>';
+        }).join("");
+      }
+    }
+    function openReader(id) {
+      var b = state.data.books.find(function (x) { return x.id === id; });
+      if (!b) return;
+      state.readerBookId = id;
+      $("rd-title").textContent = b.title;
+      $("rd-prog").value = b.progress || 0;
+      $("rd-prog-lbl").textContent = (b.progress || 0) + "%";
+      $("zhiro-fab").classList.add("hidden");
+      $("zhiro-drawer").classList.add("hidden");
+      $("reader-overlay").classList.remove("hidden");
+      var body = $("rd-body");
+      body.innerHTML = '<div class="muted">چاڤەڕێ بە...</div>';
+      if (b.hasFile) {
+        DB.get(id).then(function (rec) {
+          if (!rec || !rec.blob) {
+            body.innerHTML = '<div class="card muted">فایل ل سەر ڤی ئامیری نەهاتە دیتن.</div>';
+            return;
+          }
+          if (state.readerObjUrl) URL.revokeObjectURL(state.readerObjUrl);
+          var url = URL.createObjectURL(rec.blob);
+          state.readerObjUrl = url;
+          if (rec.type && rec.type.indexOf("image") === 0) {
+            body.innerHTML = '<img src="' + url + '" style="margin:0 auto;border-radius:12px;">';
+          } else if (rec.type === "application/pdf") {
+            body.innerHTML = '<iframe class="reader-frame" src="' + url + '"></iframe>'
+              + '<div class="mt-3" style="text-align:center;"><a class="btn btn-secondary btn-sm" href="' + url + '" download="' + esc(rec.name || "book.pdf") + '">داگرتن یان ڤەکرن ل دەرڤە</a></div>';
+          } else {
+            body.innerHTML = '<div class="card" style="text-align:center;padding:30px;"><p class="mb-3">' + esc(rec.name) + '</p><a class="btn btn-primary" href="' + url + '" download="' + esc(rec.name) + '">داگرتنا فایلێ</a></div>';
+          }
+        });
+      } else {
+        body.innerHTML = '<div class="reader-text" id="rd-text" style="font-size:' + state.readerFontSize + 'px;">' + esc(b.text || "چ دەق تێدا نینە.") + '</div>';
+      }
+    }
+    function closeReader() {
+      $("reader-overlay").classList.add("hidden");
+      if (state.zhiroVisible) $("zhiro-fab").classList.remove("hidden");
+      if (state.readerObjUrl) { URL.revokeObjectURL(state.readerObjUrl); state.readerObjUrl = null; }
+      renderBooks();
+    }
+    function readerFont(d) {
+      state.readerFontSize = Math.max(12, Math.min(28, state.readerFontSize + d));
+      var t = $("rd-text"); if (t) t.style.fontSize = state.readerFontSize + "px";
+    }
+    function updateBookProg(v) { $("rd-prog-lbl").textContent = v + "%"; }
+    function saveReaderProgress() {
+      var b = state.data.books.find(function (x) { return x.id === state.readerBookId; });
+      if (!b) return;
+      b.progress = parseInt($("rd-prog").value, 10) || 0;
+      b.updated = Date.now();
+      saveData();
+      addXP(10);
+      toast("شوێنێ خواندنێ هاتە تۆمارکرن! (+10 XP)");
+    }
+    function askTeacherFromReader() {
+      var b = state.data.books.find(function (x) { return x.id === state.readerBookId; });
+      closeReader();
+      go("teacher");
+      if (b) $("ai-input").value = "شڕۆڤەیا ڤی بابەتی بۆ من بکە: " + b.title;
+    }
+
+    // ---- POMODORO TIMER ----
+    function fmtTime(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+    function renderTimer() {
+      var t = state.timer;
+      $("timer-display").textContent = fmtTime(t.left);
+      $("mini-timer-txt").textContent = fmtTime(t.left);
+      $("mini-timer").classList.toggle("hidden", !t.running);
+      var off = 666 - (t.left / Math.max(1, t.total)) * 666;
+      $("timer-arc").setAttribute("stroke-dashoffset", off.toFixed(1));
+      $("timer-toggle-btn").textContent = t.running ? "ڕاوەستاندن" : "دەستپێکرن";
+      if (state.data) {
+        $("tm-stat-min").textContent = state.data.todayMin || 0;
+        $("tm-stat-sess").textContent = state.data.todaySessions || 0;
+      }
+    }
+    function setTimerMode(mode, customMin) {
+      if (state.timer.running) toggleTimer();
+      state.timer.mode = mode;
+      var mins = mode === "focus" ? 25 : mode === "short" ? 5 : mode === "long" ? 15 : (customMin || 25);
+      state.timer.total = mins * 60;
+      state.timer.left = mins * 60;
+      $("tm-focus").className = "btn btn-sm " + (mode === "focus" ? "btn-primary" : "btn-secondary");
+      $("tm-short").className = "btn btn-sm " + (mode === "short" ? "btn-primary" : "btn-secondary");
+      $("tm-long").className = "btn btn-sm " + (mode === "long" ? "btn-primary" : "btn-secondary");
+      $("timer-mode-lbl").textContent = mode === "short" ? "پشوویا کورت" : mode === "long" ? "پشوویا درێژ" : "دەمێ تەرکیزێ";
+      renderTimer();
+    }
+    function applyCustomTimer() {
+      var m = Math.max(1, Math.min(180, parseInt($("tm-custom-min").value, 10) || 25));
+      setTimerMode("custom", m);
+      toast("تایمەر ل سەر " + m + " خولەکان هاتە دانان.");
+    }
+    function toggleTimer() {
+      var t = state.timer;
+      if (t.running) {
+        clearInterval(t.iv); t.iv = null; t.running = false;
+        setZhiroMood("happy", true);
+      } else {
+        t.running = true;
+        setZhiroMood("focus", true);
+        t.iv = setInterval(function () {
+          t.left--;
+          if (t.left <= 0) {
+            clearInterval(t.iv); t.iv = null; t.running = false; t.left = 0;
+            if ($("tm-sound-on").checked) playChime();
+            if (t.mode === "focus" || t.mode === "custom") {
+              var mins = Math.round(t.total / 60);
+              state.data.todayMin = (state.data.todayMin || 0) + mins;
+              state.data.todaySessions = (state.data.todaySessions || 0) + 1;
+              saveData();
+              addXP(25);
+              setZhiroMood("proud", true);
+              toast("ئافەرین! دانیشتنا " + mins + " خولەکی تمام بوو (+25 XP)");
+            } else {
+              toast("پشوو ب دوماهی هات! ئامادەی بۆ خواندنێ؟");
+            }
+          }
+          renderTimer();
+        }, 1000);
+      }
+      renderTimer();
+    }
+    function resetTimer() {
+      if (state.timer.running) toggleTimer();
+      state.timer.left = state.timer.total;
+      renderTimer();
+    }
+
+    // ---- TASKS ----
+    function addTask(e, rawTitle, rawSub, rawPrio) {
+      if (e) e.preventDefault();
+      var title = rawTitle != null ? String(rawTitle).trim() : ($("tk-title").value || "").trim();
+      var sub = rawSub != null ? String(rawSub).trim() : ($("tk-subject").value || "گشتی").trim();
+      var prio = rawPrio || ($("tk-prio") ? $("tk-prio").value : "med");
+      if (!title) return toast("ناڤێ کاری بنڤیسە.");
+      state.data.tasks.unshift({ id: uid(), title: title, subject: sub || "گشتی", prio: prio, done: false });
+      saveData();
+      if (!rawTitle && $("tk-title")) { $("tk-title").value = ""; $("tk-subject").value = ""; }
+      renderTasks();
+      updateNavCounts();
+      toast("کار هاتە زێدەکرن!");
+    }
+    function toggleTask(id) {
+      var t = state.data.tasks.find(function (x) { return x.id === id; });
+      if (!t) return;
+      t.done = !t.done;
+      saveData();
+      if (t.done) { addXP(15); toast("ئافەرین! کار تمام بوو (+15 XP)"); }
+      renderTasks(); updateNavCounts();
+    }
+    function delTask(id) {
+      state.data.tasks = state.data.tasks.filter(function (x) { return x.id !== id; });
+      saveData(); renderTasks(); updateNavCounts();
+    }
+    function setTaskFilter(f) {
+      state.taskFilter = f;
+      ["all", "todo", "done"].forEach(function (k) {
+        $("tk-f-" + k).className = "btn btn-sm " + (k === f ? "btn-primary" : "btn-secondary");
+      });
+      renderTasks();
+    }
+    function renderTasks() {
+      var all = state.data.tasks || [];
+      var done = all.filter(function (t) { return t.done; }).length;
+      $("tk-summary").textContent = done + " / " + all.length + " تمامکری";
+      $("tk-pbar").style.width = (all.length ? Math.round((done / all.length) * 100) : 0) + "%";
+      var list = all.filter(function (t) {
+        if (state.taskFilter === "todo") return !t.done;
+        if (state.taskFilter === "done") return t.done;
+        return true;
+      });
+      var box = $("tasks-list");
+      if (!list.length) {
+        box.innerHTML = '<div class="muted text-sm" style="text-align:center;padding:24px;">چ کار نینن.</div>';
+        return;
+      }
+      box.innerHTML = list.map(function (t) {
+        var pb = t.prio === "high" ? '<span class="badge badge-danger">بلند</span>' : t.prio === "low" ? '<span class="badge badge-muted">نزم</span>' : '<span class="badge badge-warning">ناڤنجی</span>';
+        return '<div class="task-row ' + (t.done ? "done" : "") + '">'
+          + '<button type="button" class="task-check ' + (t.done ? "checked" : "") + '" onclick="Zhir.toggleTask(\'' + t.id + '\')">' + (t.done ? "✓" : "") + '</button>'
+          + '<div style="flex:1;min-width:0;"><div class="task-title" style="font-weight:600;">' + esc(t.title) + '</div>'
+          + '<div style="font-size:11.5px;color:var(--text-muted);">' + esc(t.subject) + '</div></div>'
+          + pb
+          + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delTask(\'' + t.id + '\')">✕</button></div>';
+      }).join("");
+    }
+
+    // ---- FLASHCARDS (SM-2) ----
+    function renderDecks() {
+      if (state.activeDeckId) {
+        $("fc-decks-view").classList.add("hidden");
+        $("fc-study-view").classList.remove("hidden");
+        renderStudyCard();
+        return;
+      }
+      $("fc-decks-view").classList.remove("hidden");
+      $("fc-study-view").classList.add("hidden");
+      var decks = state.data.decks || [];
+      if (!decks.length) {
+        $("fc-decks-grid").innerHTML = '<div class="card muted" style="grid-column:1/-1;text-align:center;padding:30px;">چ کۆمەلێن فلاشکارتان نینن.</div>';
+        return;
+      }
+      $("fc-decks-grid").innerHTML = decks.map(function (d) {
+        return '<div class="card">'
+          + '<div class="between mb-3"><span class="badge">' + esc(d.subject || "گشتی") + '</span><span class="muted text-sm">' + d.cards.length + ' کارت</span></div>'
+          + '<h3 style="font-size:16px;font-weight:800;margin-bottom:14px;">' + esc(d.name) + '</h3>'
+          + '<div class="between"><button type="button" class="btn btn-primary btn-sm" onclick="Zhir.openDeck(\'' + d.id + '\')">دەستپێکرنا خواندنێ</button>'
+          + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delDeck(\'' + d.id + '\')">ژێبرن</button></div></div>';
+      }).join("");
+    }
+    function addDeck() {
+      var n = ($("dk-name").value || "").trim();
+      if (!n) return toast("ناڤێ کۆمەلێ بنڤیسە.");
+      state.data.decks.push({ id: uid(), name: n, subject: ($("dk-sub").value || "گشتی").trim(), cards: [] });
+      saveData(); closeModal("modal-deck");
+      $("dk-name").value = ""; $("dk-sub").value = "";
+      renderDecks(); updateNavCounts();
+      toast("کۆمەل هاتە دروستکرن!");
+    }
+    function delDeck(id) {
+      if (!window.confirm("ڤێ کۆمەلێ ژێ ببەم؟")) return;
+      state.data.decks = state.data.decks.filter(function (d) { return d.id !== id; });
+      saveData(); renderDecks(); updateNavCounts();
+    }
+    function openDeck(id) {
+      state.activeDeckId = id; state.studyIdx = 0; state.studyFlipped = false; state.studyMode = "flip";
+      renderDecks();
+    }
+    function exitDeck() { state.activeDeckId = null; renderDecks(); }
+    function setStudyMode(m) {
+      state.studyMode = m; state.studyFlipped = false;
+      ["flip", "mcq", "type"].forEach(function (k) {
+        $("fcm-" + k).className = "btn btn-sm " + (k === m ? "btn-primary" : "btn-secondary");
+      });
+      renderStudyCard();
+    }
+    function addCard(rawF, rawB) {
+      var f = rawF != null ? String(rawF).trim() : ($("cd-front").value || "").trim();
+      var b = rawB != null ? String(rawB).trim() : ($("cd-back").value || "").trim();
+      if (!f || !b) return toast("پرسیار و بەرسڤێ بنڤیسە.");
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; }) || state.data.decks[0];
+      if (!deck) {
+        deck = { id: uid(), name: "گشتی", subject: "گشتی", cards: [] };
+        state.data.decks.push(deck);
+      }
+      deck.cards.push({ id: uid(), front: f, back: b, iv: 1, ease: 2.5, reps: 0, due: 0 });
+      saveData();
+      if (rawF == null) { closeModal("modal-card"); $("cd-front").value = ""; $("cd-back").value = ""; }
+      renderStudyCard(); updateNavCounts();
+      toast("کارت هاتە زێدەکرن!");
+    }
+    function delCard(cid) {
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; });
+      if (!deck) return;
+      deck.cards = deck.cards.filter(function (c) { return c.id !== cid; });
+      state.studyIdx = 0; state.studyFlipped = false;
+      saveData(); renderStudyCard(); updateNavCounts();
+    }
+    function flipCard() { state.studyFlipped = !state.studyFlipped; renderStudyCard(); }
+    function rateCard(q) {
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; });
+      if (!deck || !deck.cards.length) return;
+      var c = deck.cards[state.studyIdx % deck.cards.length];
+      if (q < 3) { c.reps = 0; c.iv = 1; }
+      else {
+        c.reps = (c.reps || 0) + 1;
+        c.iv = c.reps === 1 ? 1 : c.reps === 2 ? 6 : Math.round((c.iv || 1) * (c.ease || 2.5));
+        c.ease = Math.max(1.3, (c.ease || 2.5) + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+      }
+      c.due = Date.now() + c.iv * 86400000;
+      state.data.todayCards = (state.data.todayCards || 0) + 1;
+      saveData(); addXP(5);
+      state.studyIdx = (state.studyIdx + 1) % deck.cards.length;
+      state.studyFlipped = false;
+      renderStudyCard();
+    }
+    function checkTypeAns() {
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; });
+      if (!deck) return;
+      var c = deck.cards[state.studyIdx % deck.cards.length];
+      var val = ($("fc-type-in").value || "").trim().toLowerCase();
+      var ok = val === c.back.trim().toLowerCase();
+      $("fc-type-res").innerHTML = ok
+        ? '<span style="color:var(--success);font-weight:700;">دروستە! (+5 XP)</span>'
+        : '<span style="color:var(--danger);font-weight:700;">بەرسڤا دروست: ' + esc(c.back) + '</span>';
+      if (ok) { state.data.todayCards = (state.data.todayCards || 0) + 1; saveData(); addXP(5); }
+    }
+    function pickMcq(btn, isOk, ans) {
+      var opts = document.querySelectorAll("#fc-study-area .mcq-opt");
+      for (var i = 0; i < opts.length; i++) opts[i].disabled = true;
+      btn.classList.add(isOk ? "correct" : "wrong");
+      if (isOk) { state.data.todayCards = (state.data.todayCards || 0) + 1; saveData(); addXP(5); toast("دروستە! (+5 XP)"); }
+      else toast("بەرسڤا دروست: " + ans);
+    }
+    function nextStudyCard() {
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; });
+      if (!deck || !deck.cards.length) return;
+      state.studyIdx = (state.studyIdx + 1) % deck.cards.length;
+      state.studyFlipped = false;
+      renderStudyCard();
+    }
+    function renderStudyCard() {
+      var deck = state.data.decks.find(function (d) { return d.id === state.activeDeckId; });
+      var area = $("fc-study-area");
+      if (!deck || !deck.cards.length) {
+        area.innerHTML = '<div class="muted" style="text-align:center;padding:30px;">ئەڤ کۆمەلە یا ڤالایە. کلیک ل «+ کارت» بکە.</div>';
+        return;
+      }
+      var idx = state.studyIdx % deck.cards.length;
+      var c = deck.cards[idx];
+      var header = '<div class="between mb-3"><span style="font-weight:800;">' + esc(deck.name) + '</span>'
+        + '<div class="row" style="gap:6px;"><span class="badge badge-muted">' + (idx + 1) + ' / ' + deck.cards.length + '</span>'
+        + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delCard(\'' + c.id + '\')">ژێبرنا کارتێ</button></div></div>';
+      if (state.studyMode === "flip") {
+        area.innerHTML = header
+          + '<div class="fc-stage" onclick="Zhir.flipCard()">'
+          + '<div class="fc-face-tag">' + (state.studyFlipped ? "بەرسڤ" : "پرسیار — کلیک بکە بۆ دیتنا بەرسڤێ") + '</div>'
+          + '<div class="fc-text">' + esc(state.studyFlipped ? c.back : c.front) + '</div></div>'
+          + (state.studyFlipped
+            ? '<div class="fc-rate-grid">'
+              + '<button type="button" class="btn btn-danger btn-sm" onclick="Zhir.rateCard(1)">دیسان</button>'
+              + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.rateCard(3)">ب زەحمەت</button>'
+              + '<button type="button" class="btn btn-primary btn-sm" onclick="Zhir.rateCard(4)">باش</button>'
+              + '<button type="button" class="btn btn-success btn-sm" onclick="Zhir.rateCard(5)">ساناهی</button></div>'
+            : '<button type="button" class="btn btn-primary btn-block mt-3" onclick="Zhir.flipCard()">نیشاندانا بەرسڤێ</button>');
+      } else if (state.studyMode === "mcq") {
+        var pool = [c.back];
+        state.data.decks.forEach(function (dd) { dd.cards.forEach(function (cc) { if (pool.indexOf(cc.back) === -1) pool.push(cc.back); }); });
+        var opts = [c.back];
+        for (var i = 1; i < pool.length && opts.length < 4; i++) opts.push(pool[i]);
+        opts.sort(function () { return Math.random() - 0.5; });
+        var btns = opts.map(function (o) {
+          var ok = o === c.back;
+          return '<button type="button" class="mcq-opt" onclick="Zhir.pickMcq(this,' + ok + ',\'' + esc(c.back).replace(/'/g, "\\'") + '\')">' + esc(o) + '</button>';
+        }).join("");
+        area.innerHTML = header + '<div class="fc-text mb-4" style="text-align:center;">' + esc(c.front) + '</div>' + btns
+          + '<button type="button" class="btn btn-secondary btn-block mt-2" onclick="Zhir.nextStudyCard()">کارتا بهێت →</button>';
+      } else {
+        area.innerHTML = header + '<div class="fc-text mb-4" style="text-align:center;">' + esc(c.front) + '</div>'
+          + '<div class="row"><input class="input" id="fc-type-in" style="flex:1;" placeholder="بەرسڤێ بنڤیسە...">'
+          + '<button type="button" class="btn btn-primary" onclick="Zhir.checkTypeAns()">پشکنین</button></div>'
+          + '<div id="fc-type-res" class="mt-3"></div>'
+          + '<button type="button" class="btn btn-secondary btn-block mt-3" onclick="Zhir.nextStudyCard()">کارتا بهێت →</button>';
+      }
+    }
+    function exportDecks() { downloadJSON(state.data.decks, "zhir-flashcards.json"); }
+
+    // ---- GRADES ----
+    function setGradeMode(m) {
+      state.gradeMode = m;
+      $("gr-m-uni").className = "btn btn-sm " + (m === "uni" ? "btn-primary" : "btn-secondary");
+      $("gr-m-school").className = "btn btn-sm " + (m === "school" ? "btn-primary" : "btn-secondary");
+      $("gr-credit-wrap").classList.toggle("hidden", m !== "uni");
+      renderGrades();
+    }
+    function addGrade(e, rn, rs, rc) {
+      if (e) e.preventDefault();
+      var name = rn != null ? String(rn).trim() : ($("gr-name").value || "").trim();
+      var score = parseFloat(rs != null ? rs : $("gr-score").value);
+      var credit = parseFloat(rc != null ? rc : ($("gr-credit") ? $("gr-credit").value : 3)) || 3;
+      if (!name || isNaN(score) || score < 0 || score > 100) return toast("ناڤ و نمرەیەکا دروست (٠-١٠٠) بنڤیسە.");
+      state.data.grades.push({ id: uid(), name: name, score: score, credit: credit, mode: state.gradeMode });
+      saveData();
+      if (!rn && $("gr-name")) { $("gr-name").value = ""; $("gr-score").value = ""; }
+      renderGrades();
+      toast("نمرە هاتە زێدەکرن!");
+    }
+    function delGrade(id) {
+      state.data.grades = state.data.grades.filter(function (g) { return g.id !== id; });
+      saveData(); renderGrades();
+    }
+    function calcFinal() {
+      var cur = parseFloat($("fin-cur").value) || 0;
+      var w = parseFloat($("fin-w").value) || 40;
+      var target = parseFloat($("fin-target").value) || 80;
+      var rem = 100 - w;
+      var need = target - cur;
+      var el = $("fin-result");
+      if (need <= 0) { el.style.color = "var(--success)"; el.textContent = "تە پێشتر ئامانجا خۆ ب دەستڤەئینایە!"; }
+      else if (need > rem) { el.style.color = "var(--danger)"; el.textContent = "پێتڤی ب " + need.toFixed(1) + " ژ " + rem + " یە (بەرزترین نمرەیا ممکن: " + (cur + rem).toFixed(1) + ")."; }
+      else { el.style.color = "var(--accent)"; el.textContent = "پێتڤیە د فاینالێ دا ل کێمێ " + need.toFixed(1) + " ژ " + rem + " بینیت."; }
+    }
+    function renderGrades() {
+      var list = (state.data.grades || []).filter(function (g) { return (g.mode || "uni") === state.gradeMode; });
+      var sum = 0, wsum = 0, csum = 0;
+      list.forEach(function (g) { sum += g.score; wsum += g.score * (g.credit || 1); csum += (g.credit || 1); });
+      var avg = list.length ? (state.gradeMode === "uni" ? wsum / Math.max(1, csum) : sum / list.length) : 0;
+      var gpa = Math.min(4, Math.max(0, (avg / 25)));
+      $("grades-stats").innerHTML =
+        '<div class="stat-card"><div class="stat-lbl">تێکڕا (٪)</div><div class="stat-num">' + avg.toFixed(1) + '%</div></div>'
+        + '<div class="stat-card"><div class="stat-lbl">' + (state.gradeMode === "uni" ? "GPA (ژ ٤.٠)" : "هەلسەنگاندن") + '</div><div class="stat-num">' + (state.gradeMode === "uni" ? gpa.toFixed(2) : (avg >= 90 ? "نایاب" : avg >= 80 ? "زۆر باش" : avg >= 70 ? "باش" : avg >= 50 ? "پەسەند" : "کەفتی")) + '</div></div>'
+        + '<div class="stat-card"><div class="stat-lbl">هەژمارا ماددەیان</div><div class="stat-num">' + list.length + '</div></div>';
+
+      $("grades-chart").innerHTML = list.length ? list.map(function (g) {
+        var col = g.score >= 85 ? "#10B981" : g.score >= 70 ? "var(--accent)" : g.score >= 50 ? "#F59E0B" : "#EF4444";
+        return '<div class="bar-col"><div class="bar-val">' + g.score + '</div>'
+          + '<div class="bar-fill" style="height:' + Math.max(6, g.score) + '%;background:' + col + ';"></div>'
+          + '<div class="bar-lbl">' + esc(g.name) + '</div></div>';
+      }).join("") : '<div class="muted text-sm" style="margin:auto;">چ نمرە نینن.</div>';
+
+      $("grades-list").innerHTML = list.length ? list.map(function (g) {
+        return '<div class="task-row"><div style="flex:1;font-weight:700;">' + esc(g.name) + '</div>'
+          + (state.gradeMode === "uni" ? '<span class="badge badge-muted">' + g.credit + ' یەکە</span>' : '')
+          + '<span class="badge ' + (g.score >= 80 ? "badge-success" : g.score >= 50 ? "badge-warning" : "badge-danger") + '">' + g.score + ' / 100</span>'
+          + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delGrade(\'' + g.id + '\')">✕</button></div>';
+      }).join("") : '<div class="muted text-sm" style="text-align:center;padding:20px;">هێشتا چ نمرە نەهاتینە زێدەکرن.</div>';
+    }
+    function exportGradesCSV() {
+      var rows = ["Subject,Score,Credit,Mode"];
+      (state.data.grades || []).forEach(function (g) { rows.push('"' + g.name.replace(/"/g, '""') + '",' + g.score + ',' + g.credit + ',' + g.mode); });
+      downloadBlob(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }), "zhir-grades.csv");
+    }
+
+    // ---- GEMINI AI & TEACHER ----
+    function callGemini(prompt, systemInst) {
+      var key = (state.data && state.data.apiKey || "").trim();
+      if (!key) {
+        return Promise.resolve("کلیلا Gemini API نەهاتییە دانان.\nبۆ کاراکرنا زیرەکیا دەستکرد:\n١. بچۆ aistudio.google.com و کلیلەکا بێبەرامبەر چێکە.\n٢. ل بەشێ «ئامیر و ڕێکخستن» د خانا Gemini API Key دا دانە.");
+      }
+      var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      var body = {
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: systemInst || "تۆ ماموستایەکێ زیرەک و هاریکاری بۆ قوتابیان. ب کوردیا بادینی یا پاقژ و ساناهی بەرسڤ بدە." }] }
+      };
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.error) return "خەلەتی: " + (j.error.message || "کلیل یان ئینتەرنێت بپشکنە.");
+          var txt = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text;
+          return txt || "چ بەرسڤ نەهاتە وەرگرتن.";
+        })
+        .catch(function () { return "کێشە د گرێدانا ئینتەرنێتێ دا هەیە. جارەکا دی تاقی بکە."; });
+    }
+    function renderTeacherChat() {
+      var box = $("ai-msgs");
+      var msgs = state.data.teacherChat || [];
+      box.innerHTML = msgs.map(function (m, i) {
+        var acts = m.role === "ai" && i > 0
+          ? '<div class="msg-actions">'
+            + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.saveReplyNote(' + i + ')">+ بکە تێبینی</button>'
+            + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.saveReplyCard(' + i + ')">+ بکە فلاشکارت</button></div>'
+          : "";
+        return '<div class="msg ' + (m.role === "user" ? "msg-user" : "msg-ai") + '">' + esc(m.text) + acts + '</div>';
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    function saveReplyNote(i) {
+      var m = state.data.teacherChat[i]; if (!m) return;
+      addNote(null, m.text.slice(0, 300));
+    }
+    function saveReplyCard(i) {
+      var m = state.data.teacherChat[i]; var prev = state.data.teacherChat[i - 1];
+      if (!m) return;
+      addCard(prev ? prev.text.slice(0, 120) : "پرسیار ژ ماموستای", m.text.slice(0, 260));
+    }
+    function sendTeacherMsg(e) {
+      if (e) e.preventDefault();
+      var inp = $("ai-input");
+      var q = (inp.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      var sub = $("ai-subject").value;
+      var style = $("ai-style").value;
+      state.data.teacherChat.push({ role: "user", text: q });
+      state.data.teacherChat.push({ role: "ai", text: "یێ هزر دکەت..." });
+      renderTeacherChat();
+      var btn = $("ai-send-btn"); btn.disabled = true;
+      var sys = "تۆ ماموستایێ زیرەکی د بەرنامەیێ ژیر PRO دا. ماددە: " + sub + ". شێواز: " + style + ". ب کوردیا بادینی یا جوان، ڕۆهن و کورت بەرسڤ بدە.";
+      callGemini(q, sys).then(function (ans) {
+        state.data.teacherChat[state.data.teacherChat.length - 1].text = ans;
+        saveData(); renderTeacherChat();
+        btn.disabled = false;
+      });
+    }
+    function clearTeacherChat() {
+      state.data.teacherChat = [{ role: "ai", text: "چات هاتە پاقژکرن! پرسیارەکا نوو بکە." }];
+      saveData(); renderTeacherChat();
+    }
+
+    // ---- TOOLS, NOTES, CALC, THEME, BACKUP ----
+    function addNote(e, raw) {
+      if (e) e.preventDefault();
+      var txt = raw != null ? String(raw).trim() : ($("nt-input").value || "").trim();
+      if (!txt) return;
+      state.data.notes.unshift({ id: uid(), text: txt });
+      saveData();
+      if (raw == null && $("nt-input")) $("nt-input").value = "";
+      renderNotes();
+      toast("تێبینی هاتە هەلگرتن!");
+    }
+    function delNote(id) {
+      state.data.notes = state.data.notes.filter(function (n) { return n.id !== id; });
+      saveData(); renderNotes();
+    }
+    function renderNotes() {
+      var list = state.data.notes || [];
+      $("notes-list").innerHTML = list.length ? list.map(function (n) {
+        return '<div class="task-row"><div style="flex:1;font-size:13px;white-space:pre-wrap;">' + esc(n.text) + '</div>'
+          + '<button type="button" class="btn btn-ghost btn-sm" onclick="Zhir.delNote(\'' + n.id + '\')">✕</button></div>';
+      }).join("") : '<div class="muted text-sm">چ تێبینی نینن.</div>';
+    }
+    function calcKey(k) {
+      if (k === "C") state.calcExpr = "";
+      else if (k === "B") state.calcExpr = state.calcExpr.slice(0, -1);
+      else if (k === "=") {
+        var r = safeEvalMath(state.calcExpr);
+        state.calcExpr = r === null ? "خەلەتی" : String(r);
+      } else {
+        if (state.calcExpr === "خەلەتی") state.calcExpr = "";
+        state.calcExpr += k;
+      }
+      $("calc-disp").textContent = state.calcExpr || "0";
+    }
+    function setTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      if (state.data) { state.data.theme = t; saveData(); }
+      toast("ڕەنگێ بەرنامەی هاتە گوهۆڕین!");
+    }
+    function saveApiKey() {
+      state.data.apiKey = ($("set-api-key").value || "").trim();
+      saveData(); syncUserUI();
+      toast("کلیلا API هاتە هەلگرتن!");
+    }
+    function downloadBlob(blob, filename) {
+      var u = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = u; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+    }
+    function downloadJSON(obj, filename) {
+      downloadBlob(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }), filename);
+    }
+    function exportBackup() { downloadJSON(state.data, "zhir-backup-" + todayKey() + ".json"); toast("باکئەپ هاتە داگرتن!"); }
+
+    // ---- ZHIRO 2.0 ----
+    function updateZhiroSprites() {
+      var z = (state.data && state.data.zhiro) || { mood: "happy", acc: "none" };
+      if ($("zhiro-fab")) $("zhiro-fab").innerHTML = zhiroSVG(46, z.mood, z.acc);
+      if ($("dash-zhiro-slot")) $("dash-zhiro-slot").innerHTML = zhiroSVG(88, z.mood, z.acc);
+      if ($("zd-avatar")) $("zd-avatar").innerHTML = zhiroSVG(38, z.mood, z.acc);
+    }
+    function setZhiroMood(m, silent) {
+      if (!state.data) return;
+      state.data.zhiro.mood = m;
+      saveData(); updateZhiroSprites();
+      if (!silent) { renderZhiroBody(); toast("هەستێ ژیرۆی هاتە گوهۆڕین!"); }
+    }
+    function setZhiroAcc(a) {
+      if (!state.data) return;
+      state.data.zhiro.acc = a;
+      saveData(); updateZhiroSprites(); renderZhiroBody();
+    }
+    function setZhiroVisible(v) {
+      state.zhiroVisible = v;
+      $("zhiro-fab").classList.toggle("hidden", !v);
+      $("restore-zhiro-btn").classList.toggle("hidden", v);
+      if (!v) toggleZhiroDrawer(false);
+    }
+    function toggleZhiroDrawer(force) {
+      state.zhiroOpen = force != null ? !!force : !state.zhiroOpen;
+      $("zhiro-drawer").classList.toggle("hidden", !state.zhiroOpen);
+      if (state.zhiroOpen) renderZhiroBody();
+    }
+    function petZhiro() {
+      addXP(2);
+      setZhiroMood("excited", true);
+      var tips = ["دەستخۆش! بەردەوام بە (+2 XP)", "تۆ زۆر زیرەکی! (+2 XP)", "ئەڤرۆ ڕۆژا تە یە! (+2 XP)", "باشە، دەست ب خواندنێ بکەین! (+2 XP)"];
+      toast(tips[Math.floor(Math.random() * tips.length)]);
+      setTimeout(function () { if (!state.timer.running) setZhiroMood("happy", true); }, 2500);
+    }
+    function setZhiroTab(t) {
+      state.zhiroTab = t;
+      ["chat", "plan", "tools", "style"].forEach(function (k) { $("zt-" + k).classList.toggle("active", k === t); });
+      renderZhiroBody();
+    }
+    function runZhiroCmd(text) {
+      var s = text.trim();
+      var lower = s.toLowerCase();
+      // Convert Arabic-Indic digits to Western
+      var norm = s.replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+      var mTimer = norm.match(/(تایمەر|timer)\s*(\d+)/i);
+      if (mTimer) {
+        var mins = Math.max(1, Math.min(180, parseInt(mTimer[2], 10)));
+        setTimerMode("custom", mins);
+        if (!state.timer.running) toggleTimer();
+        return "تایمەرێ " + mins + " خولەکی هاتە دەستپێکرن! ⏱";
+      }
+      if (norm.indexOf("کار:") === 0 || norm.indexOf("کار ") === 0) {
+        var tk = norm.replace(/^کار[:\s]+/, "").trim();
+        if (tk) { addTask(null, tk, "گشتی", "med"); return "کارێ «" + tk + "» هاتە زێدەکرن! ✅"; }
+      }
+      if (norm.indexOf("تێبینی:") === 0 || norm.indexOf("تێبینی ") === 0) {
+        var nt = norm.replace(/^تێبینی[:\s]+/, "").trim();
+        if (nt) { addNote(null, nt); return "تێبینی هاتە هەلگرتن! 📝"; }
+      }
+      var mGrade = norm.match(/^نمرە\s+(\S+)\s+(\d+(\.\d+)?)/);
+      if (mGrade) {
+        addGrade(null, mGrade[1], mGrade[2], 3);
+        return "نمرەیا " + mGrade[1] + " (" + mGrade[2] + ") هاتە تۆمارکرن! 📊";
+      }
+      if (norm.indexOf("حساب ") === 0 || /^[0-9+\-*/().\s]+$/.test(norm)) {
+        var expr = norm.replace(/^حساب\s+/, "");
+        var res = safeEvalMath(expr);
+        if (res !== null) return "ئەنجام: " + res;
+      }
+      if (lower.indexOf("بچۆ") === 0) {
+        if (s.indexOf("فلاش") > -1) { go("flashcards"); return "چوومە بەشێ فلاشکارتان!"; }
+        if (s.indexOf("تایمەر") > -1) { go("timer"); return "چوومە بەشێ تایمەری!"; }
+        if (s.indexOf("کار") > -1) { go("tasks"); return "چوومە بەشێ کارێن من!"; }
+        if (s.indexOf("نمرە") > -1) { go("grades"); return "چوومە بەشێ نمرەیان!"; }
+        if (s.indexOf("پەرتووک") > -1 || lower.indexOf("book") > -1) { go("mybook"); return "چوومە پەرتووکخانەیا My book!"; }
+        if (s.indexOf("سەرەکی") > -1) { go("dashboard"); return "ڤەگەڕیامە سەرەکی!"; }
+      }
+      return null;
+    }
+    function sendZhiroMsg(e) {
+      if (e) e.preventDefault();
+      var inp = $("zc-in"); if (!inp) return;
+      var q = (inp.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      state.data.zhiro.chat.push({ role: "user", text: q });
+      var cmdRes = runZhiroCmd(q);
+      if (cmdRes) {
+        state.data.zhiro.chat.push({ role: "ai", text: cmdRes });
+        saveData(); renderZhiroBody(); return;
+      }
+      state.data.zhiro.chat.push({ role: "ai", text: "یێ هزر دکەت..." });
+      renderZhiroBody();
+      callGemini(q, "تۆ ژیرۆ 2.0ـی، رووبۆتێ بچووک و دۆستانە یێ بەرنامەیێ ژیر PRO. ب کوردیا بادینی یا کورت و هاندەر بەرسڤ بدە.").then(function (ans) {
+        state.data.zhiro.chat[state.data.zhiro.chat.length - 1].text = ans;
+        saveData(); renderZhiroBody();
+      });
+    }
+    function genDailyPlan(hrs) {
+      var blocks = Math.max(1, hrs * 2);
+      var sub = ($("zp-sub") && $("zp-sub").value.trim()) || "خواندنا گشتی";
+      var items = [];
+      for (var i = 1; i <= blocks; i++) {
+        items.push("دانیشتنا " + i + " (" + sub + ") — ٢٥ خولەک + ٥ پشوو");
+      }
+      items.forEach(function (it) { addTask(null, it, sub, "med"); });
+      toast("پلانا " + hrs + " دەمژمێران هاتە زێدەکرن د ناڤ کارێن من دا!");
+    }
+    function renderZhiroBody() {
+      var body = $("zhiro-body");
+      var t = state.zhiroTab;
+      if (t === "chat") {
+        var msgs = (state.data.zhiro.chat || []).map(function (m) {
+          return '<div class="msg ' + (m.role === "user" ? "msg-user" : "msg-ai") + '" style="font-size:12.5px;padding:8px 11px;">' + esc(m.text) + '</div>';
+        }).join("");
+        body.innerHTML = '<div id="zc-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">' + msgs + '</div>'
+          + '<form class="row" style="gap:6px;" onsubmit="Zhir.sendZhiroMsg(event)">'
+          + '<input class="input" id="zc-in" style="flex:1;padding:8px 10px;font-size:12.5px;" placeholder="فرمانەکێ بنڤیسە...">'
+          + '<button type="submit" class="btn btn-primary btn-sm">هنارتن</button></form>';
+        var cl = $("zc-list"); if (cl) cl.scrollTop = cl.scrollHeight;
+      } else if (t === "plan") {
+        var leftT = state.data.tasks.filter(function (x) { return !x.done; }).length;
+        body.innerHTML = '<div class="stat-card"><div class="stat-lbl">کورتیا ئەڤرۆ</div><div style="font-weight:700;margin-top:4px;">' + leftT + ' کار ماینە • ' + (state.data.todayMin || 0) + ' خولەک خواندییە</div></div>'
+          + '<div class="field mt-2"><label>ماددەیێ سەرەکی یێ ئەڤرۆ</label><input class="input" id="zp-sub" placeholder="بۆ نموونە: بیرکاری"></div>'
+          + '<div class="text-sm muted">چەند دەمژمێران دێ خوینی؟</div>'
+          + '<div class="grid-2">'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.genDailyPlan(1)">١ دەمژمێر</button>'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.genDailyPlan(2)">٢ دەمژمێر</button>'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.genDailyPlan(3)">٣ دەمژمێر</button>'
+          + '<button type="button" class="btn btn-primary btn-sm" onclick="Zhir.genDailyPlan(4)">٤ دەمژمێر</button></div>';
+      } else if (t === "tools") {
+        body.innerHTML = '<div class="card" style="padding:12px;"><div style="font-weight:700;margin-bottom:8px;">تۆمارا بلەز</div>'
+          + '<input class="input mb-3" id="zq-task" placeholder="کارەکێ بلەز..." style="padding:8px;">'
+          + '<button type="button" class="btn btn-primary btn-sm btn-block" onclick="Zhir.quickAddTaskFromZhiro()">+ زێدەکرنا کاری</button></div>'
+          + '<div class="card" style="padding:12px;"><div style="font-weight:700;margin-bottom:8px;">تایمەرێن بلەز</div>'
+          + '<div class="row">'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.runZhiroCmdBtn(\'تایمەر 15\')">١٥ خولەک</button>'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.runZhiroCmdBtn(\'تایمەر 25\')">٢٥ خولەک</button>'
+          + '<button type="button" class="btn btn-secondary btn-sm" onclick="Zhir.runZhiroCmdBtn(\'تایمەر 50\')">٥٠ خولەک</button></div></div>'
+          + '<div class="card" style="padding:12px;"><div style="font-weight:700;margin-bottom:8px;">پرسیارەکا بلەز</div>'
+          + '<button type="button" class="btn btn-success btn-sm btn-block" onclick="Zhir.quickQuiz()">کویزەکا بلەز (+10 XP)</button>'
+          + '<div id="zq-quiz-out" class="mt-2"></div></div>';
+      } else {
+        var moods = [["happy","دڵخۆش"],["excited","کەیفخۆش"],["focus","تەرکیز"],["think","هزرکرن"],["sleep","خەو"],["proud","شانازی"]];
+        var accs = [["none","ئاسایی"],["cap","کڵاوێ دەرچوونێ"],["headphones","سەماعە"],["glasses","چاڤیلکە"]];
+        var zm = state.data.zhiro.mood, za = state.data.zhiro.acc;
+        body.innerHTML = '<div style="text-align:center;">' + zhiroSVG(84, zm, za) + '</div>'
+          + '<div class="text-sm" style="font-weight:700;">هەست</div><div class="grid-3">'
+          + moods.map(function (x) { return '<button type="button" class="btn btn-sm ' + (zm === x[0] ? "btn-primary" : "btn-secondary") + '" onclick="Zhir.setZhiroMood(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join("")
+          + '</div><div class="text-sm mt-2" style="font-weight:700;">ئێکسسوار</div><div class="grid-2">'
+          + accs.map(function (x) { return '<button type="button" class="btn btn-sm ' + (za === x[0] ? "btn-primary" : "btn-secondary") + '" onclick="Zhir.setZhiroAcc(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join("")
+          + '</div>';
+      }
+    }
+    function quickAddTaskFromZhiro() {
+      var v = ($("zq-task").value || "").trim();
+      if (!v) return;
+      addTask(null, v, "گشتی", "med");
+      $("zq-task").value = "";
+    }
+    function runZhiroCmdBtn(cmd) {
+      var r = runZhiroCmd(cmd);
+      if (r) toast(r);
+    }
+    function quickQuiz() {
+      var qs = [
+        { q: "یاسایا دووێ یا نیوتنی چییە؟", opts: ["F = m × a", "E = m × c", "V = I + R"], a: 0 },
+        { q: "ڕووبەرێ بازنەی چییە؟", opts: ["2πr", "πr²", "πd²"], a: 1 },
+        { q: "پێتڤیە دانیشتنا پۆمۆدۆرۆ چەند خولەک بیت؟", opts: ["١٠ خولەک", "٢٥ خولەک", "٩٠ خولەک"], a: 1 }
+      ];
+      var item = qs[Math.floor(Math.random() * qs.length)];
+      $("zq-quiz-out").innerHTML = '<div class="text-sm mb-2" style="font-weight:700;">' + item.q + '</div>'
+        + item.opts.map(function (o, idx) {
+          return '<button type="button" class="mcq-opt" style="padding:8px 10px;font-size:12.5px;" onclick="Zhir.ansQuickQuiz(' + (idx === item.a) + ')">' + o + '</button>';
+        }).join("");
+    }
+    function ansQuickQuiz(ok) {
+      if (ok) { addXP(10); toast("دروستە! (+10 XP)"); }
+      else toast("نەخێر، جارەکا دی تاقی بکە!");
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderBooks();
+      renderTimer();
+      renderTasks();
+      renderDecks();
+      setGradeMode(state.gradeMode);
+      renderTeacherChat();
+      renderNotes();
+      updateNavCounts();
+      updateZhiroSprites();
+    }
+
+    // ---- INIT ----
+    function init() {
+      var savedEmail = LS.get("zhir_session");
+      if (savedEmail) {
+        var users = getUsers();
+        if (users[savedEmail]) { enterApp(users[savedEmail], false); return; }
+      }
+      switchAuthTab("signup");
+    }
+
+    // ---- EXPOSE PUBLIC API ----
+    window.Zhir = {
+      switchAuthTab: switchAuthTab, togglePw: togglePw, checkPwStrength: checkPwStrength,
+      setSignupLevel: setSignupLevel, updateAvatarPreview: updateAvatarPreview, pickAvatarColor: pickAvatarColor,
+      handleSignup: handleSignup, handleLogin: handleLogin, resetPassword: resetPassword,
+      openProfile: openProfile, saveProfile: saveProfile, logout: logout, deleteAccount: deleteAccount,
+      go: go, toggleSidebar: toggleSidebar, openModal: openModal, closeModal: closeModal, bgClose: bgClose,
+      addExam: addExam, delExam: delExam, quickAsk: quickAsk,
+      toggleSound: toggleSound, stopSound: stopSound,
+      openAddBook: openAddBook, pickBookColor: pickBookColor, setBookView: setBookView,
+      saveBook: saveBook, delBook: delBook, renderBooks: renderBooks,
+      openReader: openReader, closeReader: closeReader, readerFont: readerFont,
+      updateBookProg: updateBookProg, saveReaderProgress: saveReaderProgress, askTeacherFromReader: askTeacherFromReader,
+      setTimerMode: setTimerMode, applyCustomTimer: applyCustomTimer, toggleTimer: toggleTimer, resetTimer: resetTimer,
+      addTask: addTask, toggleTask: toggleTask, delTask: delTask, setTaskFilter: setTaskFilter,
+      addDeck: addDeck, delDeck: delDeck, openDeck: openDeck, exitDeck: exitDeck, setStudyMode: setStudyMode,
+      addCard: addCard, delCard: delCard, flipCard: flipCard, rateCard: rateCard,
+      checkTypeAns: checkTypeAns, pickMcq: pickMcq, nextStudyCard: nextStudyCard, exportDecks: exportDecks,
+      setGradeMode: setGradeMode, addGrade: addGrade, delGrade: delGrade, calcFinal: calcFinal, exportGradesCSV: exportGradesCSV,
+      sendTeacherMsg: sendTeacherMsg, clearTeacherChat: clearTeacherChat, saveReplyNote: saveReplyNote, saveReplyCard: saveReplyCard,
+      addNote: addNote, delNote: delNote, calcKey: calcKey, setTheme: setTheme, saveApiKey: saveApiKey, exportBackup: exportBackup,
+      setZhiroMood: setZhiroMood, setZhiroAcc: setZhiroAcc, setZhiroVisible: setZhiroVisible,
+      toggleZhiroDrawer: toggleZhiroDrawer, petZhiro: petZhiro, setZhiroTab: setZhiroTab,
+      sendZhiroMsg: sendZhiroMsg, genDailyPlan: genDailyPlan,
+      quickAddTaskFromZhiro: quickAddTaskFromZhiro, runZhiroCmdBtn: runZhiroCmdBtn, quickQuiz: quickQuiz, ansQuickQuiz: ansQuickQuiz
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>
